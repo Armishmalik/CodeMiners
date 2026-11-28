@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Grockers, your trusted online grocery store, and the Code Miners team.">
+  <title>About | Grockers</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Grockers home">
+        <span class="brand-icon" aria-hidden="true">🛒</span>Grockers<span class="brand-dot">.</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">☰</label>
+
+      <form class="search" role="search" action="products.html" method="get">
+        <label for="search-input" class="visually-hidden">Search for products</label>
+        <input type="search" id="search-input" name="q" placeholder="Search for products...">
+        <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a></li>
+          <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container banner-inner">
+        <div class="banner-text">
+          <h1 id="page-title">About Us</h1>
+          <p class="banner-sub">Fresh • Honest • Local</p>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <span class="banner-emoji">🌿</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content">
+      <section class="two-col" aria-labelledby="story-title">
+        <div class="card"><img class="card-img" src="images/about-store.svg" alt="Illustration of the Grockers store and warehouse" width="800" height="600"></div>
+        <div class="card">
+          <h2 id="story-title">📖 Our Story</h2>
+          <p>Welcome to <strong>Grockers</strong>, your trusted online grocery destination. We started with a simple idea: making fresh, organic and everyday household essentials easy to reach for every family, without the hassle of crowded markets.</p>
+          <p>From farm-fresh vegetables to daily pantry staples, we connect quality local suppliers with your doorstep, with care and speed.</p>
+        </div>
+      </section>
+
+      <section class="two-col" aria-label="Mission and vision">
+        <div class="card"><h2>🎯 Mission</h2><p>To deliver farm-fresh groceries and daily essentials to our customers' doorsteps with uncompromised quality, transparency and convenience.</p></div>
+        <div class="card"><h2>👁️ Vision</h2><p>To become the nation's most reliable and sustainable online grocery platform, empowering local farmers and simplifying everyday living.</p></div>
+      </section>
+
+      <section aria-labelledby="why-title">
+        <h2 class="section-title" id="why-title">Why Choose Us</h2>
+        <ul class="three-col">
+          <li class="card center"><div class="icon-circle" aria-hidden="true">🍃</div><h3>Fresh Quality</h3><p>Handpicked, farm-fresh produce and top-grade products inspected daily.</p></li>
+          <li class="card center"><div class="icon-circle" aria-hidden="true">🏷️</div><h3>Fair Prices</h3><p>Honest, market-competitive pricing with zero hidden charges.</p></li>
+          <li class="card center"><div class="icon-circle" aria-hidden="true">🚚</div><h3>Fast Delivery</h3><p>Quick and safe doorstep delivery right when you need it most.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="team-title">
+        <h2 class="section-title" id="team-title">Our Team</h2>
+        <ul class="team-grid">
+          <li class="card team-card"><img src="images/team-qadir.jpg" alt="Portrait placeholder for Ghulam Qadir" width="110" height="110"><h3>Ghulam Qadir</h3><p>UI &amp; Layout Development / HTML Structure &amp; Base CSS</p></li>
+          <li class="card team-card"><img src="images/team-armish.jpg" alt="Portrait of Armish Malik" width="110" height="110"><h3>Armish Malik</h3><p>Team Lead &amp; Project Coordination / Responsive CSS, JS &amp; GitHub</p></li>
+          <li class="card team-card"><img src="images/team-asaam.jpg" alt="Portrait of Asaam Abdullah" width="110" height="110"><h3>Asaam Abdullah</h3><p>Content &amp; Page Sections / Page Content, Tables &amp; Docs</p></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Grockers. All rights reserved. Built by Code Miners.</p>
+      <ul class="footer-links" aria-label="Quick links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signup.html">Register</a></li>
+      </ul>
+      <ul class="footer-links" aria-label="Social media">
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/page-scroll.js"></script>
+</body>
+</html>
