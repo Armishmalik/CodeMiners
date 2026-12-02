@@ -21,3 +21,5 @@ form.addEventListener("submit", function (e) {
   localStorage.setItem("grockers_currentUser", email);
   location.href = "index.html";
 });
+
+// Reviewed by team member
