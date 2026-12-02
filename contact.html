@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Grockers: send us a message and we will get back to you.">
+  <title>Contact | Grockers</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Grockers home">
+        <span class="brand-icon" aria-hidden="true">🛒</span>Grockers<span class="brand-dot">.</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">☰</label>
+
+      <form class="search" role="search" action="products.html" method="get">
+        <label for="search-input" class="visually-hidden">Search for products</label>
+        <input type="search" id="search-input" name="q" placeholder="Search for products...">
+        <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a></li>
+          <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container banner-inner">
+        <div class="banner-text">
+          <h1 id="page-title">Contact Us</h1>
+          <p class="banner-sub">We would love to hear from you</p>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <span class="banner-emoji">📞</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content">
+      <form class="form-card" action="#" method="post" aria-labelledby="contact-title">
+        <h2 id="contact-title">Send us a message</h2>
+        <div class="form-group">
+          <label for="name">👤 Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">✉️ Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">💬 Your Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Grockers. All rights reserved. Built by Code Miners.</p>
+      <ul class="footer-links" aria-label="Quick links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signup.html">Register</a></li>
+      </ul>
+      <ul class="footer-links" aria-label="Social media">
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/page-scroll.js"></script>
+</body>
+</html>

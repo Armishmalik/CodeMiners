@@ -1,0 +1,820 @@
+%% ============================================================================
+%%  ICT WEBSITE PROJECT -- REPORT TEMPLATE (CSC-114, Fall 2026)
+%%  Upload this file to Overleaf (New Project > Upload Project, or paste it into
+%%  a blank project).  Compiler: pdfLaTeX.  Share the project with all members.
+%%
+%%  HOW TO USE
+%%   1. Fill the GROUP DETAILS block below.
+%%   2. Set \phase to 1, 2 or 3 before every submission.
+%%   3. Write only the chapters due in your phase; keep earlier chapters and
+%%      correct them.  Chapters not yet due can stay as the grey guide text.
+%%   4. Before the final submission set  \showguidefalse  to hide all guide text.
+%%   5. Do NOT change the page layout, fonts or heading sizes.
+%% ============================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------ GROUP DETAILS --------------------------------
+\newcommand{\phase}{2}                       % 1, 2 or 3
+\newcommand{\groupname}{Code Miners}       % approved group name
+\newcommand{\projecttitle}{Grockers Online Shopping Store}
+\newcommand{\organisation}{Grockers}
+\newcommand{\memberA}{Ghulam Qadir}    \newcommand{\idA}{01-134262-147}
+\newcommand{\memberB}{Armish Malik}    \newcommand{\idB}{01-134262-020}
+\newcommand{\memberC}{Asaam Abdullah}    \newcommand{\idC}{01-134262-106}
+\newcommand{\semesterName}{Fall 2026}
+\newcommand{\submissiondate}{26/11/2026}
+\newcommand{\githublink}{https://github.com/Armishmalik/CodeMiners.git}   % from Phase 2
+\newcommand{\videolink}{https://www.linkedin.com/}                  % Phase 3
+\newif\ifshowguide
+\showguidefalse            % \showguidefalse hides the grey guide text
+
+% ------------------------------ PACKAGES (do not change) ---------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                       % Times font
+\usepackage[margin=1in]{geometry}           % 1 inch margins
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+
+
+% Supporting packages/macros required to render the original Deliverable 1
+% diagrams and tables without changing their content.
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\definecolor{gkgreen}{HTML}{2E7D32}
+\definecolor{gkdark}{HTML}{1B5E20}
+\definecolor{gkaccent}{HTML}{F9A825}
+\definecolor{gkbg}{HTML}{F5F5F5}
+\definecolor{gktext}{HTML}{212121}
+\color{gktext}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\hc}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\tbl}{\rowcolors{2}{white}{gkbg}\renewcommand{\arraystretch}{1.2}\footnotesize\singlespacing}
+\setlist{itemsep=0.2ex,topsep=0.3ex,leftmargin=1.3em}
+\tikzset{
+  wfbox/.style={draw=black!70,fill=white,line width=0.3pt,align=center},
+  wffill/.style={draw=black!60,fill=gray!25,line width=0.3pt,align=center},
+  wfbtn/.style={draw=gkdark,fill=gkgreen,text=white,line width=0.3pt,align=center},
+  wftext/.style={align=center},
+  wfbold/.style={align=center,font=\bfseries},
+  wflbl/.style={align=left},
+  wfinput/.style={draw=black!45,fill=white,text=black!60,line width=0.3pt,align=left},
+}
+\newcommand{\wb}[9]{\node[#5,anchor=south west,inner sep=0.4pt,minimum width=#3cm,minimum height=#4cm,text width=#8cm,font=\sffamily\linespread{1}\fontsize{#6}{#7}\selectfont] at (#1cm,#2cm) {#9};}
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,columns=fullflexible,captionpos=b,xleftmargin=1.5em,xrightmargin=1.5em}
+
+\onehalfspacing                              % line spacing 1.5
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\fontsize{12}{15}\selectfont\bfseries}{\thesubsection}{1em}{}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small ICT Website Project -- \groupname}
+\fancyhead[R]{\small Phase \phase}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,numbers=left,numberstyle=\tiny,
+        breaklines=true,columns=fullflexible,xleftmargin=1.5em,captionpos=b}
+
+% guide text: grey italic, hidden by \showguidefalse
+\newcommand{\guide}[1]{\ifshowguide{\par\small\itshape\color{gray}[Guide] #1\par}\fi}
+
+\begin{document}
+% ============================== TITLE PAGE ====================================
+\begin{titlepage}
+\centering\singlespacing
+\IfFileExists{BULogo.jpg}{\includegraphics[width=3.2cm]{BULogo.jpg}\par\vspace{0.5cm}}{\vspace{1.5cm}}
+{\Large\bfseries Bahria University, Islamabad Campus\par}
+{\large Department of Computer Science\par}
+\vspace{1.2cm}
+{\LARGE\bfseries \projecttitle\par}
+\vspace{0.4cm}
+{\large Website for \organisation\par}
+\vspace{1.5cm}
+\begin{tabular}{@{}ll@{}}
+\textbf{Course:}        & Introduction to ICT (CSC-114)\\
+\textbf{Semester:}      & \semesterName\\
+\textbf{Project Phase:} & \phase\\
+\textbf{Group Name:}    & \groupname\\
+\textbf{Member 1:}      & \memberA \;--\; ID: \idA\\
+\textbf{Member 2:}      & \memberB \;--\; ID: \idB\\
+\textbf{Member 3:}      & \memberC \;--\; ID: \idC\\
+\textbf{GitHub:}        & \url{\githublink}\\
+\textbf{Submission Date:} & \submissiondate\\
+\end{tabular}
+\vfill
+{\small Instructor: Ms. Nadia Kalsoom}
+\end{titlepage}
+
+% ============================== VERSION HISTORY ===============================
+\section*{Version History}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{What changed} \\ \midrule
+v1 (Deliverable 1) & 19/11/2026 & Original Chapters 1--3: introduction, requirements, planning and original wireframes \\
+v2 (Deliverable 2) & 26/11/2026 & Chapter 4 added using the submitted website code; original Chapters 1--3 retained \\
+v3 (Deliverable 3) & -- & Chapters 5--8: interactivity, testing, deployment and conclusion (planned) \\
+\bottomrule
+\end{tabularx}
+
+{\singlespacing
+\setlength{\parskip}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{0pt}
+\small
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage}
+
+% ============================== ABSTRACT ======================================
+\section*{Abstract}
+\textit{Grockers Online Shopping Store -- Deliverable 2.}
+
+% ====================== CHAPTER 1 ======================
+\section{Introduction}
+
+\subsection{Organisation Background and Problem Statement}
+Grockers is an emerging local online grocery and household-essentials marketplace that serves urban communities. Our group, \textbf{Code Miners}, acts as a small web-development company that plans and builds the Grockers website. At present Grockers sells mainly through physical storefronts and scattered social-media pages. Customers cannot easily see what is in stock or what it costs, and staff answer the same questions again and again. This costs the business sales and wastes the time of both customers and staff. Table~\ref{tab:problems} lists the main problems, their impact and the website feature that addresses each one.
+
+\textbf{Problem statement:} Grockers needs one mobile-friendly website where customers can find products and prices, contact the store and prepare an order.
+
+\begin{table}[!htbp]
+\centering
+\caption{Problems of the current situation, their impact and the proposed solution}\label{tab:problems}
+\tbl
+\begin{tabularx}{\textwidth}{@{}cY Y Y@{}}
+\rowcolor{gkgreen}\hc{No.} & \hc{Problem} & \hc{Impact} & \hc{Proposed website solution}\\
+1 & No central product catalogue. Stock, prices and categories can only be checked in the store or by scrolling social-media posts. & Customers cannot compare items quickly and may shop elsewhere, so sales are lost. & Products page with categories and price tables (FR4).\\
+2 & No inquiry or feedback channel. There is no digital way to ask questions, give feedback or request bulk orders. & Communication is delayed and staff repeat the same answers. & Contact page with a validated inquiry form (FR7) and a Services page (FR5).\\
+3 & Not usable on mobile devices. There is no responsive platform, although most customers use smartphones for quick local lookups. & Customer reach is limited; reading or ordering on a phone is slow. & Responsive layout using Flexbox/Grid and media queries (NFR3) \cite{mdn}.\\
+4 & No online ordering or customer accounts. Orders are placed by phone or in person. & Repeat customers re-enter details every time; phone orders are error-prone. & Cart page, Login and Sign-Up pages, simulated in the browser (FR8, FR9).\\
+\end{tabularx}
+\end{table}
+
+\subsection{Project Objectives}
+The primary, measurable objectives of the project are listed in Table~\ref{tab:objectives}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Project objectives and measures of success}\label{tab:objectives}
+\tbl
+\begin{tabularx}{\textwidth}{@{}cY Y@{}}
+\rowcolor{gkgreen}\hc{ID} & \hc{Objective} & \hc{Measure of success}\\
+O1 & Build a user-friendly, responsive website of 9 pages using HTML5, CSS3 and JavaScript, with the same navigation bar and footer on every page. & All 9 pages complete and linked by the final deliverable on 10 December 2026.\\
+O2 & Provide a catalogue of grocery products with structured details and a pricing table. & Products page reachable from Home in at most 3 clicks (Home $\rightarrow$ Products is 1 click).\\
+O3 & Make the layout work from phone to desktop screens and keep pages fast. & No sideways scrolling at 360, 768, 1280 and 1920 px; every page loads in under 2 seconds on standard broadband.\\
+O4 & Apply good web-development practice: semantic markup, alt text for every image, a label for every form field, consistent styling. & No errors in the W3C HTML and CSS validators \cite{w3chtml,w3ccss}.\\
+O5 & Demonstrate core ICT concepts: client--server architecture, internet protocols and data security. & Each concept explained in the final report and shown in the demo (see Section~\ref{sec:ict}).\\
+O6 & Work as a team using Git and GitHub. & Every member makes at least 10 commits to the repository.\\
+\end{tabularx}
+\end{table}
+
+\subsection{Target Users}
+Table~\ref{tab:users} summarises the target user groups.
+
+\begin{table}[!htbp]
+\centering
+\caption{Target user groups}\label{tab:users}
+\tbl
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}Yp{0.26\textwidth}@{}}
+\rowcolor{gkgreen}\hc{User group} & \hc{Needs} & \hc{Main pages}\\
+Customers: students, hostel residents, working adults and families & Browse grocery products and prices; place orders from a phone or computer. & Home, Products, Cart, Login\\
+Store owner and staff & Show correct products, prices and contact information; receive customer inquiries. & Products, Services, Contact\\
+First-time visitors & Learn about Grockers, its services and how to contact it. & Home, About, Services, Gallery, Contact\\
+\end{tabularx}
+\end{table}
+
+\subsection{Scope}
+The project covers the planning, design and front-end simulation of a responsive website for Grockers with \textbf{exactly 9 pages}: Home, About, Products, Services, Gallery, Contact, Cart, Login and Sign-Up. Table~\ref{tab:scope} shows what is in and out of scope.
+
+\begin{table}[!htbp]
+\centering
+\caption{Project scope}\label{tab:scope}
+\tbl
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\rowcolor{gkgreen}\hc{In scope} & \hc{Out of scope in this phase}\\
+Planning, design and front-end build of the 9 pages & Back-end server and real database\\
+Responsive layout (360--1920 px) with Flexbox/Grid and media queries & Real user accounts and password storage\\
+JavaScript form validation, cart and simulated Login/Sign-Up & Stock control, order fulfilment and delivery tracking\\
+Hosting on GitHub Pages \cite{ghpages} and version control on GitHub \cite{git} & \\
+\end{tabularx}
+\end{table}
+\textbf{Assumptions:} product data is written directly in the HTML/JavaScript files, and images are sample photographs prepared by the team.
+
+% ====================== CHAPTER 2 ======================
+\section{Requirements Analysis}
+
+\subsection{Functional Requirements}
+Table~\ref{tab:fr} lists the functional requirements (FR) of the website.
+
+\begin{table}[!htbp]
+\centering
+\caption{Functional requirements (FR)}\label{tab:fr}
+\tbl
+\begin{tabularx}{\textwidth}{@{}clYl@{}}
+\rowcolor{gkgreen}\hc{ID} & \hc{Page} & \hc{Requirement} & \hc{Priority}\\
+FR1 & All pages & A navigation bar and footer must appear on all 9 pages for seamless switching. & Must\\
+FR2 & Home & Promotional banners and quick links to the top categories. & Must\\
+FR3 & About & The Grockers story, mission and vision, with a store image. & Should\\
+FR4 & Products & Items grouped by category, with descriptions and a pricing table. & Must\\
+FR5 & Services & Delivery options and packaging standards. & Must\\
+FR6 & Gallery & Optimised store-setup and product photographs. & Should\\
+FR7 & Contact & Interactive inquiry form with validation, plus store location, phone and hours. & Must\\
+FR8 & Cart & Add and remove items, change quantities and view the order total. & Must\\
+FR9 & Login, Sign-Up & Simulated authentication and registration in the browser (JavaScript only). & Should\\
+FR10 & Forms & JavaScript checks for empty fields, e-mail format and matching passwords. & Must\\
+\end{tabularx}
+\end{table}
+
+\subsection{Non-Functional Requirements}
+Table~\ref{tab:nfr} gives the quality requirements and how each will be checked. Accessibility targets follow the WCAG guidelines \cite{wcag}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Non-functional requirements (NFR)}\label{tab:nfr}
+\tbl
+\begin{tabularx}{\textwidth}{@{}cl Y Y@{}}
+\rowcolor{gkgreen}\hc{ID} & \hc{Category} & \hc{Requirement} & \hc{How it will be checked}\\
+NFR1 & Performance & Pages load within 2 seconds on standard broadband; images are compressed. & Network tab of browser developer tools.\\
+NFR2 & Readability & High-contrast colours and clear typography (16 px base text). & Contrast checker and peer review.\\
+NFR3 & Responsiveness & Layout adjusts to mobile, tablet and desktop widths using Flexbox/Grid and media queries. & Device mode at 360, 768, 1280 and 1920 px.\\
+NFR4 & Accessibility & Alt text on every image, a label on every form field, text contrast of at least 4.5:1. & W3C validators and contrast checker.\\
+NFR5 & Privacy & Form data is handled without exposing sensitive credentials; passwords are never shown in plain text or committed to the repository. & Code review.\\
+NFR6 & Compatibility & Works in the latest Chrome, Firefox and Edge. & Manual test in each browser.\\
+NFR7 & Maintainability & One shared CSS file and shared JavaScript files, with comments and consistent file names. & Code review.\\
+\end{tabularx}
+\end{table}
+
+\subsection{User Stories}
+Table~\ref{tab:us} shows the user stories and their acceptance criteria.
+
+\begin{table}[!htbp]
+\centering
+\caption{User stories with acceptance criteria}\label{tab:us}
+\tbl
+\begin{tabularx}{\textwidth}{@{}cYYl@{}}
+\rowcolor{gkgreen}\hc{ID} & \hc{User story} & \hc{Acceptance criterion} & \hc{Links to}\\
+US1 & As a customer, I want to see products with their prices in a table, so that I can compare items before ordering. & Each category lists item, weight, unit price and an Add to Cart button. & FR4\\
+US2 & As a hostel student, I want to ask about bulk supply through the contact form, so that I get a clear reply from the store. & Form with name, e-mail and message; error shown if a field is empty or the e-mail is invalid. & FR7, FR10\\
+US3 & As a customer using a phone, I want pages that fit my small screen, so that I can shop quickly while travelling. & Every page is readable at 360 px with no sideways scrolling. & NFR3\\
+US4 & As a customer, I want to see my cart total before confirming, so that I know how much I must pay. & Cart shows subtotal, delivery and total estimate, updated when a quantity changes or an item is removed. & FR8\\
+US5 & As a returning customer, I want to log in to my account, so that I do not have to enter my details again for every order. & Registered e-mail and password give a logged-in state; wrong details give an error message. & FR9, FR10\\
+\end{tabularx}
+\end{table}
+
+\subsection{ICT Requirements}\label{sec:ict}
+Table~\ref{tab:ictuser} lists what a visitor needs to use the site, and Table~\ref{tab:ictorg} lists what the organisation needs to maintain it.
+
+\begin{table}[!htbp]
+\centering
+\caption{ICT requirements of the user}\label{tab:ictuser}
+\tbl
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\rowcolor{gkgreen}\hc{Item} & \hc{Requirement}\\
+Hardware & Smartphone, tablet, laptop or desktop computer with a screen at least 360 px wide.\\
+Operating system & Android, iOS, Windows, macOS or Linux (any recent version).\\
+Browser & Latest Chrome, Firefox, Edge or Safari with JavaScript turned on.\\
+Internet connection & Stable mobile data or Wi-Fi connection of at least 1 Mbps.\\
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{ICT requirements of the organisation (computer setup to maintain the site)}\label{tab:ictorg}
+\tbl
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\rowcolor{gkgreen}\hc{Item} & \hc{Requirement}\\
+Hardware & One laptop or desktop (at least 8 GB RAM) for updating the site, and a phone for testing.\\
+Software & Visual Studio Code, a browser with developer tools, Git and the W3C validators.\\
+Operating system & Windows 10/11 or Linux on the maintenance computer.\\
+Internet connection & Reliable broadband connection to upload changes to GitHub.\\
+Hosting and domain & Free hosting on GitHub Pages for this project; a paid domain name may be added later.\\
+Security and backup & Strong GitHub passwords, HTTPS provided by the host, and regular backups of the website files.\\
+\end{tabularx}
+\end{table}
+
+\textbf{ICT concepts the project demonstrates:}
+\begin{itemize}
+\item \textbf{Client--server architecture and HTTP/HTTPS:} the visitor's browser (client) requests pages from the GitHub Pages server, which sends back HTML, CSS and JavaScript files over HTTPS.
+\item \textbf{URLs and DNS:} the site address is resolved by the Domain Name System to the hosting server.
+\item \textbf{Data security:} HTTPS encryption, strong passwords, input validation, and no passwords or secrets stored in the repository.
+\item \textbf{Version control:} Git commits and GitHub keep a history of every change and allow safe teamwork.
+\end{itemize}
+
+% ====================== CHAPTER 3 ======================
+\section{Planning and Design}
+
+\subsection{Site Map Architecture}
+The website has nine interconnected pages (Figure~\ref{fig:sitemap}). Every page shares one navigation bar and footer (FR1), so any page can be reached from any other in one click. Products are added to the cart from the Products page, and Login and Sign-Up link to each other.
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0,every node/.style={font=\linespread{1}\scriptsize\sffamily}]
+\node[draw=gkdark,fill=gkgreen,text=white,minimum width=2.6cm,minimum height=0.8cm,rounded corners=2pt] (home) at (8.5,0) {\bfseries Home (index.html)};
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n0) at (0.97,-2) {\bfseries About\\about.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n0.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n1) at (3.07,-2) {\bfseries Products\\products.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n1.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n2) at (5.17,-2) {\bfseries Services\\services.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n2.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n3) at (7.27,-2) {\bfseries Gallery\\gallery.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n3.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n4) at (9.37,-2) {\bfseries Contact\\contact.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n4.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n5) at (11.47,-2) {\bfseries Cart\\cart.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n5.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n6) at (13.57,-2) {\bfseries Login\\login.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n6.north);
+\node[draw=black!70,fill=gkbg,minimum width=1.95cm,minimum height=0.9cm,rounded corners=2pt,align=center] (n7) at (15.67,-2) {\bfseries Sign-Up\\signup.html};
+\draw[->,line width=0.5pt] (home.south) -- ++(0,-0.55) -| (n7.north);
+\draw[<->,dashed,line width=0.6pt,gkaccent!80!black] (n1.south) -- ++(0,-0.55) -| (n5.south) node[pos=0.25,below]{Add to Cart};
+\draw[<->,dashed,line width=0.6pt,gkaccent!80!black] (n6.south) -- ++(0,-0.55) -| (n7.south) node[pos=0.5,below]{register / login};
+\end{tikzpicture}}
+\captionof{figure}{Site map of the Grockers website}\label{fig:sitemap}
+\end{center}
+
+\subsection{Design Guidelines}
+The look of the site follows a fresh grocery theme with a small, high-contrast palette (Table~\ref{tab:colours}). Text uses a clean sans-serif font (Arial or system default) at 16 px, with headings in bold and generous spacing between sections.
+
+\begin{table}[!htbp]
+\centering
+\caption{Colour palette and contrast ratios}\label{tab:colours}
+\tbl
+\begin{tabularx}{\textwidth}{@{}lllYl@{}}
+\rowcolor{gkgreen}\hc{Role} & \hc{Hex} & \hc{Used for} & \hc{Text pairing} & \hc{Contrast}\\
+Primary green & \#2E7D32 & Buttons, headings, navigation bar & White text & 5.1:1\\
+Dark green & \#1B5E20 & Links, hover state, footer & White text & 7.9:1\\
+Accent yellow & \#F9A825 & Promotional banners, highlights & Dark text (\#212121) & 8.2:1\\
+Light grey & \#F5F5F5 & Page and table backgrounds & Dark text (\#212121) & 14.8:1\\
+\end{tabularx}
+\end{table}
+All pairings are above the 4.5:1 minimum required by NFR4 \cite{wcag}.
+
+\clearpage
+\subsection{Individual Page Wireframes}
+Figures~\ref{fig:wf-home} to~\ref{fig:wf-signup} are low-fidelity desktop wireframes of the 9 pages. Every page uses the same header (logo and navigation bar) and footer. Editable versions are in the separate file \texttt{wireframes.drawio} (one tab per page, plus the site map). The individual wireframes are Figure~\ref{fig:wf-home} (Home), Figure~\ref{fig:wf-about} (About), Figure~\ref{fig:wf-products} (Products), Figure~\ref{fig:wf-services} (Services), Figure~\ref{fig:wf-gallery} (Gallery), Figure~\ref{fig:wf-contact} (Contact), Figure~\ref{fig:wf-cart} (Cart), Figure~\ref{fig:wf-login} (Login) and Figure~\ref{fig:wf-signup} (Sign-Up). The responsive breakpoints are given in Table~\ref{tab:bp}.
+
+\medskip
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{4.104}{6.537}{1.816}{wffill}{5.17}{6.20}{6.497}{}
+\wb{0.182}{5.302}{6.537}{0.472}{wfbold}{5.68}{6.82}{6.497}{Fresh groceries delivered to your door}
+\wb{2.542}{4.358}{1.816}{0.472}{wfbtn}{5.17}{6.20}{1.776}{Shop Now}
+\wb{0.182}{3.632}{6.537}{0.327}{wfbold}{5.68}{6.82}{6.497}{Shop by Category}
+\wb{0.182}{2.288}{2.070}{1.271}{wffill}{4.65}{5.58}{2.030}{Category image}
+\wb{0.182}{1.925}{2.070}{0.291}{wftext}{5.17}{6.20}{2.030}{Fresh Produce}
+\wb{2.397}{2.288}{2.070}{1.271}{wffill}{4.65}{5.58}{2.030}{Category image}
+\wb{2.397}{1.925}{2.070}{0.291}{wftext}{5.17}{6.20}{2.030}{Dairy \& Bakery}
+\wb{4.612}{2.288}{2.070}{1.271}{wffill}{4.65}{5.58}{2.030}{Category image}
+\wb{4.612}{1.925}{2.070}{0.291}{wftext}{5.17}{6.20}{2.030}{Daily Essentials}
+\wb{0.182}{0.799}{6.537}{0.872}{wfbox}{5.17}{6.20}{6.497}{Promotional banner: weekly offers and quick links}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Home page (\texttt{index.html})}\label{fig:wf-home}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{About Us}
+\wb{0.182}{3.632}{3.087}{1.816}{wffill}{5.17}{6.20}{3.047}{Store / warehouse image}
+\wb{3.450}{3.632}{3.268}{1.816}{wfbox}{5.17}{6.20}{3.228}{Our Story \\ (short text paragraph)}
+\wb{0.182}{2.179}{3.178}{1.271}{wfbox}{5.17}{6.20}{3.138}{Mission}
+\wb{3.541}{2.179}{3.178}{1.271}{wfbox}{5.17}{6.20}{3.138}{Vision}
+\wb{0.182}{0.872}{2.070}{1.089}{wfbox}{5.17}{6.20}{2.030}{Fresh quality}
+\wb{2.397}{0.872}{2.070}{1.089}{wfbox}{5.17}{6.20}{2.030}{Fair prices}
+\wb{4.612}{0.872}{2.070}{1.089}{wfbox}{5.17}{6.20}{2.030}{Fast delivery}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the About Us page (\texttt{about.html})}\label{fig:wf-about}\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{Products}
+\wb{0.182}{5.121}{1.562}{0.363}{wfbox}{4.65}{5.58}{1.522}{Vegetables}
+\wb{1.834}{5.121}{1.562}{0.363}{wfbox}{4.65}{5.58}{1.522}{Fruits}
+\wb{3.486}{5.121}{1.562}{0.363}{wfbox}{4.65}{5.58}{1.522}{Grains}
+\wb{5.139}{5.121}{1.562}{0.363}{wfbox}{4.65}{5.58}{1.522}{Beverages}
+\wb{0.182}{4.685}{6.537}{0.363}{wfinput}{4.65}{5.58}{6.497}{Search products...}
+\wb{0.182}{4.249}{2.361}{0.327}{wffill}{4.65}{5.58}{2.321}{Item}
+\wb{2.542}{4.249}{1.089}{0.327}{wffill}{4.65}{5.58}{1.049}{Weight}
+\wb{3.632}{4.249}{1.453}{0.327}{wffill}{4.65}{5.58}{1.413}{Unit Price}
+\wb{5.084}{4.249}{1.634}{0.327}{wffill}{4.65}{5.58}{1.594}{Action}
+\wb{0.182}{3.777}{2.361}{0.472}{wfbox}{4.65}{5.58}{2.321}{Item name}
+\wb{2.542}{3.777}{1.089}{0.472}{wfbox}{4.65}{5.58}{1.049}{1 kg}
+\wb{3.632}{3.777}{1.453}{0.472}{wfbox}{4.65}{5.58}{1.413}{Rs. 000}
+\wb{5.193}{3.831}{1.416}{0.363}{wfbtn}{4.13}{4.96}{1.376}{Add to Cart}
+\wb{0.182}{3.268}{2.361}{0.472}{wfbox}{4.65}{5.58}{2.321}{Item name}
+\wb{2.542}{3.268}{1.089}{0.472}{wfbox}{4.65}{5.58}{1.049}{1 kg}
+\wb{3.632}{3.268}{1.453}{0.472}{wfbox}{4.65}{5.58}{1.413}{Rs. 000}
+\wb{5.193}{3.323}{1.416}{0.363}{wfbtn}{4.13}{4.96}{1.376}{Add to Cart}
+\wb{0.182}{2.760}{2.361}{0.472}{wfbox}{4.65}{5.58}{2.321}{Item name}
+\wb{2.542}{2.760}{1.089}{0.472}{wfbox}{4.65}{5.58}{1.049}{1 kg}
+\wb{3.632}{2.760}{1.453}{0.472}{wfbox}{4.65}{5.58}{1.413}{Rs. 000}
+\wb{5.193}{2.814}{1.416}{0.363}{wfbtn}{4.13}{4.96}{1.376}{Add to Cart}
+\wb{0.182}{2.252}{2.361}{0.472}{wfbox}{4.65}{5.58}{2.321}{Item name}
+\wb{2.542}{2.252}{1.089}{0.472}{wfbox}{4.65}{5.58}{1.049}{1 kg}
+\wb{3.632}{2.252}{1.453}{0.472}{wfbox}{4.65}{5.58}{1.413}{Rs. 000}
+\wb{5.193}{2.306}{1.416}{0.363}{wfbtn}{4.13}{4.96}{1.376}{Add to Cart}
+\wb{0.182}{1.743}{2.361}{0.472}{wfbox}{4.65}{5.58}{2.321}{Item name}
+\wb{2.542}{1.743}{1.089}{0.472}{wfbox}{4.65}{5.58}{1.049}{1 kg}
+\wb{3.632}{1.743}{1.453}{0.472}{wfbox}{4.65}{5.58}{1.413}{Rs. 000}
+\wb{5.193}{1.798}{1.416}{0.363}{wfbtn}{4.13}{4.96}{1.376}{Add to Cart}
+\wb{0.182}{1.271}{6.537}{0.327}{wftext}{4.13}{4.96}{6.497}{Prices are shown in Pakistani rupees (Rs.)}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Products page (\texttt{products.html})}\label{fig:wf-products}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{Services}
+\wb{0.182}{3.123}{2.070}{2.324}{wfbox}{4.65}{5.58}{2.030}{}
+\wb{0.853}{4.576}{0.726}{0.726}{wffill}{4.65}{5.58}{0.686}{Icon}
+\wb{0.182}{4.140}{2.070}{0.327}{wfbold}{4.65}{5.58}{2.030}{Same-Day Delivery}
+\wb{0.182}{3.632}{2.070}{0.472}{wftext}{4.65}{5.58}{2.030}{Short description}
+\wb{0.490}{3.196}{1.453}{0.363}{wfbtn}{4.13}{4.96}{1.413}{Learn more}
+\wb{2.397}{3.123}{2.070}{2.324}{wfbox}{4.65}{5.58}{2.030}{}
+\wb{3.069}{4.576}{0.726}{0.726}{wffill}{4.65}{5.58}{0.686}{Icon}
+\wb{2.397}{4.140}{2.070}{0.327}{wfbold}{4.65}{5.58}{2.030}{Eco Packing}
+\wb{2.397}{3.632}{2.070}{0.472}{wftext}{4.65}{5.58}{2.030}{Short description}
+\wb{2.706}{3.196}{1.453}{0.363}{wfbtn}{4.13}{4.96}{1.413}{Learn more}
+\wb{4.612}{3.123}{2.070}{2.324}{wfbox}{4.65}{5.58}{2.030}{}
+\wb{5.284}{4.576}{0.726}{0.726}{wffill}{4.65}{5.58}{0.686}{Icon}
+\wb{4.612}{4.140}{2.070}{0.327}{wfbold}{4.65}{5.58}{2.030}{Hostel Bulk Supply}
+\wb{4.612}{3.632}{2.070}{0.472}{wftext}{4.65}{5.58}{2.030}{Short description}
+\wb{4.921}{3.196}{1.453}{0.363}{wfbtn}{4.13}{4.96}{1.413}{Learn more}
+\wb{0.182}{1.925}{6.537}{1.017}{wfbox}{5.17}{6.20}{6.497}{Packaging standards: \\ eco-friendly bags, cold packing for dairy}
+\wb{0.182}{0.799}{6.537}{0.944}{wfbox}{5.17}{6.20}{6.497}{Delivery areas, timings and charges}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Services page (\texttt{services.html})}\label{fig:wf-services}\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{Gallery}
+\wb{0.182}{3.704}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 1 \\ Storefront}
+\wb{2.397}{3.704}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 2 \\ Fresh Aisles}
+\wb{4.612}{3.704}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 3 \\ Checkout Counter}
+\wb{0.182}{1.779}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 4 \\ Delivery Vans}
+\wb{2.397}{1.779}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 5 \\ Dairy Stock}
+\wb{4.612}{1.779}{2.070}{1.743}{wffill}{5.17}{6.20}{2.030}{Image 6 \\ Organic Produce}
+\wb{0.182}{0.872}{6.537}{0.654}{wftext}{4.65}{5.58}{6.497}{Photos are compressed for fast loading; \\ each image has alt text}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Gallery page (\texttt{gallery.html})}\label{fig:wf-gallery}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{Contact Us}
+\wb{0.182}{0.799}{3.450}{4.648}{wfbox}{4.65}{5.58}{3.410}{}
+\wb{0.363}{5.048}{3.087}{0.291}{wfbold}{5.68}{6.82}{3.047}{Inquiry Form}
+\wb{0.363}{4.757}{3.087}{0.218}{wflbl}{4.65}{5.58}{3.047}{Name}
+\wb{0.363}{4.394}{3.087}{0.363}{wfinput}{4.65}{5.58}{3.047}{Your name}
+\wb{0.363}{4.067}{3.087}{0.218}{wflbl}{4.65}{5.58}{3.047}{Email}
+\wb{0.363}{3.704}{3.087}{0.363}{wfinput}{4.65}{5.58}{3.047}{name@example.com}
+\wb{0.363}{3.377}{3.087}{0.218}{wflbl}{4.65}{5.58}{3.047}{Message}
+\wb{0.363}{2.288}{3.087}{1.089}{wfinput}{4.65}{5.58}{3.047}{Write your message}
+\wb{0.363}{1.707}{1.453}{0.399}{wfbtn}{4.65}{5.58}{1.413}{Submit}
+\wb{0.363}{1.017}{3.087}{0.545}{wftext}{4.13}{4.96}{3.047}{Validation message area}
+\wb{3.813}{3.632}{2.905}{1.816}{wfbox}{5.17}{6.20}{2.865}{Store Location \\ Phone Number \\ Working Hours}
+\wb{3.813}{0.799}{2.905}{2.651}{wffill}{5.17}{6.20}{2.865}{Map of store location}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Contact Us page (\texttt{contact.html})}\label{fig:wf-contact}\end{minipage}
+
+\clearpage
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{0.182}{5.556}{6.537}{0.363}{wfbold}{6.20}{7.44}{6.497}{Shopping Cart}
+\wb{0.182}{5.121}{2.724}{0.327}{wffill}{4.65}{5.58}{2.684}{Product}
+\wb{2.905}{5.121}{1.634}{0.327}{wffill}{4.65}{5.58}{1.594}{Quantity}
+\wb{4.539}{5.121}{1.271}{0.327}{wffill}{4.65}{5.58}{1.231}{Subtotal}
+\wb{5.811}{5.121}{0.908}{0.327}{wffill}{4.65}{5.58}{0.868}{Remove}
+\wb{0.182}{4.648}{2.724}{0.472}{wfbox}{4.65}{5.58}{2.684}{Item name}
+\wb{2.905}{4.648}{1.634}{0.472}{wfbox}{4.65}{5.58}{1.594}{$-$  1  +}
+\wb{4.539}{4.648}{1.271}{0.472}{wfbox}{4.65}{5.58}{1.231}{Rs. 000}
+\wb{5.811}{4.648}{0.908}{0.472}{wfbox}{4.65}{5.58}{0.868}{[x]}
+\wb{0.182}{4.140}{2.724}{0.472}{wfbox}{4.65}{5.58}{2.684}{Item name}
+\wb{2.905}{4.140}{1.634}{0.472}{wfbox}{4.65}{5.58}{1.594}{$-$  1  +}
+\wb{4.539}{4.140}{1.271}{0.472}{wfbox}{4.65}{5.58}{1.231}{Rs. 000}
+\wb{5.811}{4.140}{0.908}{0.472}{wfbox}{4.65}{5.58}{0.868}{[x]}
+\wb{0.182}{3.632}{2.724}{0.472}{wfbox}{4.65}{5.58}{2.684}{Item name}
+\wb{2.905}{3.632}{1.634}{0.472}{wfbox}{4.65}{5.58}{1.594}{$-$  1  +}
+\wb{4.539}{3.632}{1.271}{0.472}{wfbox}{4.65}{5.58}{1.231}{Rs. 000}
+\wb{5.811}{3.632}{0.908}{0.472}{wfbox}{4.65}{5.58}{0.868}{[x]}
+\wb{0.182}{3.123}{2.724}{0.472}{wfbox}{4.65}{5.58}{2.684}{Item name}
+\wb{2.905}{3.123}{1.634}{0.472}{wfbox}{4.65}{5.58}{1.594}{$-$  1  +}
+\wb{4.539}{3.123}{1.271}{0.472}{wfbox}{4.65}{5.58}{1.231}{Rs. 000}
+\wb{5.811}{3.123}{0.908}{0.472}{wfbox}{4.65}{5.58}{0.868}{[x]}
+\wb{0.182}{0.799}{3.087}{2.034}{wfbox}{4.65}{5.58}{3.047}{Note: delivery charge is \\ shown before confirming. \\ Empty-cart message appears \\ when no items remain.}
+\wb{3.450}{0.799}{3.268}{2.034}{wfbox}{4.65}{5.58}{3.228}{}
+\wb{3.632}{2.433}{2.905}{0.291}{wfbold}{5.17}{6.20}{2.865}{Order Summary}
+\wb{3.632}{2.106}{2.905}{0.254}{wflbl}{4.65}{5.58}{2.865}{Subtotal: Rs. 000}
+\wb{3.632}{1.816}{2.905}{0.254}{wflbl}{4.65}{5.58}{2.865}{Delivery: Rs. 000}
+\wb{3.632}{1.489}{2.905}{0.291}{wfbold}{4.65}{5.58}{2.865}{Total Estimate: Rs. 000}
+\wb{3.632}{0.872}{2.905}{0.472}{wfbtn}{4.65}{5.58}{2.865}{Confirm Order}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Shopping Cart page (\texttt{cart.html})}\label{fig:wf-cart}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{1.089}{0.799}{4.721}{4.975}{wfbox}{4.65}{5.58}{4.681}{}
+\wb{1.089}{5.266}{4.721}{0.363}{wfbold}{6.20}{7.44}{4.681}{USER LOGIN}
+\wb{1.453}{4.903}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Email}
+\wb{1.453}{4.503}{3.995}{0.399}{wfinput}{4.65}{5.58}{3.955}{Email input field}
+\wb{1.453}{4.140}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Password}
+\wb{1.453}{3.741}{3.995}{0.399}{wfinput}{4.65}{5.58}{3.955}{Password input field}
+\wb{1.453}{3.377}{3.995}{0.254}{wflbl}{4.13}{4.96}{3.955}{[ ] Show password}
+\wb{1.453}{2.760}{3.995}{0.472}{wfbtn}{5.17}{6.20}{3.955}{Login}
+\wb{1.453}{2.034}{3.995}{0.545}{wftext}{4.13}{4.96}{3.955}{Error message area}
+\wb{1.453}{1.416}{3.995}{0.327}{wftext}{4.65}{5.58}{3.955}{New user? Register here}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Login page (\texttt{login.html})}\label{fig:wf-login}\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\wb{0.000}{0.000}{6.900}{6.900}{wfbox}{4.13}{4.96}{6.860}{}
+\wb{0.000}{6.101}{6.900}{0.799}{wffill}{4.13}{4.96}{6.860}{}
+\wb{0.145}{6.246}{1.162}{0.508}{wfbox}{4.65}{5.58}{1.122}{Grockers}
+\wb{1.453}{6.246}{5.302}{0.508}{wfbox}{4.13}{4.96}{5.262}{Home | About | Products | Services \\ Gallery | Contact | Cart | Login}
+\wb{0.000}{0.000}{6.900}{0.545}{wffill}{4.13}{4.96}{6.860}{Footer: copyright | quick links | social media}
+\wb{1.089}{0.690}{4.721}{5.157}{wfbox}{4.65}{5.58}{4.681}{}
+\wb{1.089}{5.375}{4.721}{0.363}{wfbold}{6.20}{7.44}{4.681}{USER REGISTRATION}
+\wb{1.453}{5.048}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Full Name}
+\wb{1.453}{4.685}{3.995}{0.363}{wfinput}{4.65}{5.58}{3.955}{Full name input field}
+\wb{1.453}{4.358}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Email Address}
+\wb{1.453}{3.995}{3.995}{0.363}{wfinput}{4.65}{5.58}{3.955}{Email input field}
+\wb{1.453}{3.668}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Password}
+\wb{1.453}{3.305}{3.995}{0.363}{wfinput}{4.65}{5.58}{3.955}{Password input field}
+\wb{1.453}{2.978}{3.995}{0.218}{wflbl}{4.65}{5.58}{3.955}{Confirm Password}
+\wb{1.453}{2.615}{3.995}{0.363}{wfinput}{4.65}{5.58}{3.955}{Confirm password field}
+\wb{1.453}{1.888}{3.995}{0.472}{wfbtn}{5.17}{6.20}{3.955}{Create Account}
+\wb{1.453}{1.380}{3.995}{0.291}{wftext}{4.65}{5.58}{3.955}{Already registered? Login}
+\end{tikzpicture}
+\captionof{figure}{Wireframe of the Sign-Up page (\texttt{signup.html})}\label{fig:wf-signup}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\vspace{0pt}
+\captionof{table}{Responsive breakpoints used for the layouts}\label{tab:bp}
+\tbl
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\rowcolor{gkgreen}\hc{Screen} & \hc{Layout} & \hc{Width}\\
+Phone & One column; menu collapses into a button; tables scroll inside their box. & 360--599 px\\
+Tablet & Two columns for cards and the gallery; full navigation bar. & 600--991 px\\
+Desktop & Three to four columns; wireframes above show this layout. & 992 px and up\\
+\end{tabularx}
+\end{minipage}
+
+\subsection{Folder Structure}
+All files are kept in one GitHub repository. Names use lowercase letters and hyphens only, so links work on every operating system. The planned structure is shown in Listing~\ref{lst:folders}.
+
+\begin{lstlisting}[caption={Planned folder structure of the repository},label={lst:folders}]
+grockers-website/
+|-- index.html, about.html, products.html
+|-- services.html, gallery.html, contact.html
+|-- cart.html, login.html, signup.html
+|-- css/         (style.css)
+|-- js/          (main.js, validation.js)
+|-- images/
+|-- wireframes/  (wireframes.drawio, PNG exports)
+\-- README.md
+\end{lstlisting}
+
+\subsection{Tools}
+The tools used in the project are listed in Table~\ref{tab:tools}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tools used in the project}\label{tab:tools}
+\tbl
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\rowcolor{gkgreen}\hc{Tool} & \hc{Use}\\
+Visual Studio Code \cite{vscode} & Writing HTML, CSS and JavaScript\\
+Chrome / Firefox / Edge & Testing and developer tools\\
+Git and GitHub & Version control, teamwork and GitHub Pages hosting\\
+Overleaf (LaTeX) \cite{overleaf} & Writing the project report together\\
+draw.io \cite{drawio} & Site map and wireframes\\
+W3C validators & Checking HTML and CSS\\
+\end{tabularx}
+\end{table}
+
+\subsection{Team Task Allocation}
+Table~\ref{tab:team} shows the roles and task distribution of the team.
+
+\begin{table}[!htbp]
+\centering
+\caption{Team roles and task distribution}\label{tab:team}
+\tbl
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\rowcolor{gkgreen}\hc{Team member} & \hc{Role} & \hc{Responsibilities}\\
+Ghulam Qadir & HTML developer and basic CSS & Builds the base structure of all HTML pages with semantic tags; writes the first half of the CSS: colours, fonts and layout styling.\\
+Asaam Abdullah & Report writer and designer & Adds content, lists and tables to the HTML pages; writes the LaTeX report (Chapters 1--3) on Overleaf; manages the site map and wireframes.\\
+Armish Malik & Responsive CSS, JavaScript and GitHub & Writes the second half of the CSS (Flexbox/Grid, media queries); JavaScript form validation and interactive features; manages the GitHub repository (commits and README).\\
+\end{tabularx}
+\end{table}
+
+\subsection{Time Plan}
+The work schedule up to the final deadline is given in Table~\ref{tab:time}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Time plan up to the final deadline}\label{tab:time}
+\tbl
+\begin{tabularx}{\textwidth}{@{}lcYl@{}}
+\rowcolor{gkgreen}\hc{Dates} & \hc{Phase} & \hc{Work (by member)} & \hc{Milestone}\\
+16--19 Nov & 1 & Asaam: Chapters 1--3, site map, wireframes. Armish: GitHub repository, README, wireframe images. Ghulam: plans HTML page structure. & Deliverable 1 due 19/11\\
+20--26 Nov & 2 & Ghulam: semantic HTML for all pages, basic CSS. Asaam: adds content, lists and tables; Chapter 4. Armish: responsive CSS, W3C validation, commits. & Deliverable 2 due 26/11\\
+27 Nov--3 Dec & 3 & Armish: JavaScript form validation, cart and other interactive features. Ghulam: fixes HTML/CSS issues found. Asaam: Chapters 5--6 drafts. & Features complete\\
+4--10 Dec & 3 & All: testing (10+ test cases), bug fixes, GitHub Pages, LinkedIn video. Asaam completes the report. & Final deliverable due 10/12\\
+11--17 Dec & 3 & All: practise the demo. & Demo and viva 17/12\\
+\end{tabularx}
+\end{table}
+
+\subsection{Risks and Mitigation}
+The main project risks and their mitigation are summarised in Table~\ref{tab:risks}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Main project risks}\label{tab:risks}
+\tbl
+\begin{tabularx}{\textwidth}{@{}YlY@{}}
+\rowcolor{gkgreen}\hc{Risk} & \hc{Level} & \hc{Mitigation}\\
+Merge conflicts in shared CSS or HTML files & Medium & Pull before every push; small, frequent commits; each member edits their own CSS section.\\
+Slow pages caused by large images & Medium & Compress images (JPEG/WebP, under about 200 KB each) and check load time in developer tools.\\
+Validation errors found too late & Medium & Run the W3C validators after finishing each page, not only at the end.\\
+Uneven workload or a member unavailable & Low & Short weekly check-in; every task has a named backup member.\\
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+\section{Front-end Implementation}
+\subsection{Project Structure and Technologies}
+The submitted archive contains nine HTML pages, one shared stylesheet, three JavaScript files and an images directory. It uses HTML5, CSS3 and vanilla JavaScript for selected browser-side interactions. The nine page names are listed in Listing~\ref{lst:folder}.
+\begin{lstlisting}[caption={Submitted project folder structure},label={lst:folder}]
+final/
+  index.html  about.html  products.html
+  services.html gallery.html contact.html
+  cart.html login.html signup.html
+  style.css
+  js/ gallery.js login.js products.js
+  images/ logo.svg about-store.svg gallery-1.svg ...
+\end{lstlisting}
+\subsection{HTML Structure and Semantic Elements}
+Each page declares English as its document language, includes a page-specific title, links the shared \texttt{style.css}, and provides a single page-level \texttt{h1}. The shared header contains the Grockers brand, a product-search form and navigation. Page content is placed in the main content area, and common footer links are repeated across pages. The following excerpt is taken from the submitted \texttt{index.html} file.
+\begin{figure}[ht]\centering\includegraphics[width=0.95\textwidth,height=6.2cm,keepaspectratio]{figures/code-html-header.png}\caption{Code excerpt rendered from the submitted HTML header (index.html)}\label{fig:htmlcode}\end{figure}
+\begin{lstlisting}[language=HTML,caption={Shared header structure from index.html},label={lst:html}]
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Grockers</a>
+    <form class="search" role="search" action="products.html" method="get">
+      <label for="search-input">Search products</label>
+      <input type="search" id="search-input" name="q">
+    </form>
+    <nav class="main-nav" aria-label="Main navigation">
+      <!-- Navigation links to the nine pages -->
+    </nav>
+  </div>
+</header>
+\end{lstlisting}
+\subsection{CSS Design and Responsive Layout}
+A shared \texttt{style.css} file provides common colours, typography, spacing, card styles, navigation, forms and footer presentation. Responsive media queries adjust the layout for narrower screens. The code excerpt below is rendered directly from the submitted stylesheet; it illustrates the shared style rules and responsive declarations.
+\begin{figure}[ht]\centering\includegraphics[width=0.85\textwidth,height=6.2cm,keepaspectratio]{figures/code-css-responsive.png}\caption{CSS code excerpt from the submitted style.css}\label{fig:csscode}\end{figure}
+The CSS uses responsive breakpoints and fluid layout rules. The actual project should be tested at phone, tablet and desktop widths before claiming complete responsive conformance.
+\subsection{JavaScript Functionality}
+The submitted JavaScript is separated into three files:
+\begin{itemize}
+\item \texttt{products.js}: reads the product cards, applies the price-range filter, sorts by selected criteria, clears filters and switches between grid and list display. Search is also supported through the product page query string and the catalogue content.
+\item \texttt{gallery.js}: filters gallery items by category and opens a dialog lightbox. Previous/next controls, Escape/arrow key handling and touch navigation are implemented.
+\item \texttt{login.js}: toggles password visibility and checks the entered email/password against user data stored in browser \texttt{localStorage}; it also records the current email locally.
+\end{itemize}
+\begin{figure}[ht]\centering\includegraphics[width=0.95\textwidth,height=6.2cm,keepaspectratio]{figures/code-products-js.png}\caption{Product catalogue JavaScript excerpt from products.js}\label{fig:productcode}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=0.95\textwidth,height=6.2cm,keepaspectratio]{figures/code-gallery-js.png}\caption{Gallery filtering and lightbox JavaScript excerpt}\label{fig:gallerycode}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=0.95\textwidth,height=6.2cm,keepaspectratio]{figures/code-login-js.png}\caption{Login password toggle and localStorage lookup excerpt}\label{fig:logincode}\end{figure}
+\subsection{Implemented Pages and Scope Differences}
+The delivered implementation contains nine pages: Home, About, Products, Services, Gallery, Contact, Cart, Login and Registration. The Products page contains approximately 50 product cards across seven categories. The supplied implementation does not fully implement every function originally planned in Deliverable 1: the cart is a static interface rather than a persistent cart with quantity updates; checkout/order submission and administrator product/order management are not implemented; the Registration and Contact forms have no connected server-side submission handler; and the login lookup expects browser-local user records, while no registration storage handler is included in the supplied files. Therefore, these pages are front-end demonstrations and must not be described as a live transactional store.
+\subsection{Website Interface Screenshots}
+The following screenshots were generated by rendering the nine HTML pages in the submitted \texttt{final/} folder with their shared stylesheet and local image assets. They provide visual evidence of the implemented front-end pages. The screenshots are local render captures of the supplied prototype, not evidence of a live hosted or transactional service.
+
+\begin{figure}[p]\centering
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-index.png}
+\captionof{figure}{Home page interface (index.html)}\label{fig:screen-home}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-about.png}
+\captionof{figure}{About page interface (about.html)}\label{fig:screen-about}
+\end{minipage}
+\vspace{0.5cm}
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-products-report.png}
+\captionof{figure}{Products catalogue interface (representative view, products.html)}\label{fig:screen-products}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-services.png}
+\captionof{figure}{Services page interface (services.html)}\label{fig:screen-services}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[p]\centering
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-gallery.png}
+\captionof{figure}{Gallery page interface (gallery.html)}\label{fig:screen-gallery}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-contact.png}
+\captionof{figure}{Contact page interface (contact.html)}\label{fig:screen-contact}
+\end{minipage}
+\vspace{0.5cm}
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-cart.png}
+\captionof{figure}{Shopping Cart page interface (cart.html)}\label{fig:screen-cart}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-login.png}
+\captionof{figure}{Login page interface (login.html)}\label{fig:screen-login}
+\end{minipage}
+\vspace{0.5cm}
+\begin{minipage}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth,height=8.0cm,keepaspectratio]{figures/chrome-signup.png}
+\captionof{figure}{Sign-Up page interface (signup.html)}\label{fig:screen-signup}
+\end{minipage}
+\end{figure}
+\clearpage
+
+\subsection{Accessibility and Responsive Considerations}
+The pages include document language declarations, page titles, form labels and navigation landmarks. Gallery images include alternative text and the lightbox uses a dialog element. The shared stylesheet includes responsive rules. A full keyboard-only, screen-reader, contrast and real-device usability audit has not been supplied, so accessibility compliance and responsive success should be confirmed through further testing.
+\subsection{Validation and Corrections}
+The source archive was checked locally. All nine HTML documents were parsed for the presence of document structure, one page-level heading, duplicate IDs, nested forms and local file references. The shared CSS stylesheet was parsed with a CSS syntax parser and no top-level parse errors were reported. All three JavaScript files passed Node.js syntax checking. No broken local image, script, stylesheet or HTML-page references were found by the local reference scan.
+
+\begin{table}[ht]\centering\small\caption{Local source-code validation results}\label{tab:validation}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule\textbf{File / check} & \textbf{Result} & \textbf{Status}\\\midrule
+Nine HTML files & Document structure, one h1 per page, duplicate IDs, nested forms and local references checked; no issues detected by these checks & Passed\\
+\texttt{style.css} & CSS parser reported no top-level syntax errors & Passed\\
+\texttt{gallery.js} & Node.js syntax check & Passed\\
+\texttt{products.js} & Node.js syntax check & Passed\\
+\texttt{login.js} & Node.js syntax check & Passed\\
+W3C Nu HTML Checker & Online validation report not available from the supplied local archive; run each page through the official checker & Pending\\
+W3C CSS Validation Service & Online validation report not available from the supplied local archive; validate style.css using the official service & Pending\\
+\bottomrule\end{tabularx}\end{table}
+The local checks are not a substitute for the official W3C validators. The following official services should be used to complete the validation evidence: \url{https://validator.w3.org/nu/} for each HTML page and \url{https://jigsaw.w3.org/css-validator/} for \texttt{style.css}. Any warnings or errors returned by those services must be recorded and corrected, followed by a new validation run. No W3C pass result is claimed in this report because the online validator output was not present in the supplied materials.
+\subsection{Known Prototype Limitations and Corrections Required}
+The code inspection identified several functional limitations rather than confirmed markup syntax errors. Placeholder social links use \texttt{href="\#"}; these should be replaced with verified official profile URLs or rendered as non-links. Contact and registration forms use placeholder actions and have no backend processing; they should be connected to a secure service before real submissions are accepted. Login uses browser \texttt{localStorage}, which is not suitable for production authentication or storing real passwords. The product catalogue and cart are client-side demonstrations and are not connected to live inventory or order storage. These are documented as limitations and are not represented as W3C validation errors.
+
+% ============================== REFERENCES ====================================
+\begin{thebibliography}{9}
+\bibitem{mdn} Mozilla Developer Network, ``HTML basics,'' MDN Web Docs. [Online]. Available: \url{https://developer.mozilla.org}. [Accessed: DD Mon YYYY].
+\bibitem{book1} \emph{Computer Fundamentals and ICT}. DIU Press, 2017.
+\end{thebibliography}
+\guide{Cite every reference in the text with \texttt{\textbackslash cite\{mdn\}}. Use IEEE style.}
+\end{document}
