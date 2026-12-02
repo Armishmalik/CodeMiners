@@ -658,3 +658,5 @@ a:focus-visible, button:focus-visible, input:focus-visible,
 .list-view .product-card .btn { grid-column: 3; grid-row: 1 / span 4; width: auto; white-space: nowrap; }
 .list-view .catalog .product-card .price, .list-view .product-card .price { justify-content: flex-start; margin-bottom: 0; }
 .list-view .product-card .discount { left: auto; right: 44px; }
+
+/* Style note 1 */
