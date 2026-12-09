@@ -25,7 +25,7 @@ js/                          main.js, validation.js, contact.js, signup.js, logi
 images/                      photos (JPG) and illustrations (SVG)
 tools/                       validate_site.py (HTML/CSS checks), run_tests.py (39 automated test cases)
 ```
-
+  
 ## Checks and tests
 ```
 python3 tools/validate_site.py     # HTML and CSS rule checks for all pages
