@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Grockers: fresh groceries and household essentials delivered to your door.">
+  <title>Grockers | Groceries Delivered to Your Door</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Grockers home">
+        <span class="brand-icon" aria-hidden="true">🛒</span>Grockers<span class="brand-dot">.</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">☰</label>
+
+      <form class="search" role="search" action="products.html" method="get">
+        <label for="search-input" class="visually-hidden">Search for products</label>
+        <input type="search" id="search-input" name="q" placeholder="Search for products...">
+        <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a></li>
+          <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero banner ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-tag">Fresh • Healthy • Affordable</p>
+          <h1 id="hero-title">Groceries <span>Delivered to <em>Your Door!</em></span></h1>
+          <p class="hero-sub">Shop fresh products and enjoy hassle-free shopping with Grockers.</p>
+          <a class="btn btn-primary" href="products.html">Shop Now &rarr;</a>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="A shopping basket filled with fresh vegetables, fruit, milk and bread">
+          <span class="art-basket" aria-hidden="true">🧺</span>
+          <span class="art-item a1" aria-hidden="true">🥬</span>
+          <span class="art-item a2" aria-hidden="true">🍅</span>
+          <span class="art-item a3" aria-hidden="true">🥛</span>
+          <span class="art-item a4" aria-hidden="true">🍞</span>
+          <span class="art-item a5" aria-hidden="true">🍎</span>
+          <span class="art-item a6" aria-hidden="true">🍌</span>
+          <div class="offer-badge"><span>Up to</span><strong>50%</strong><span>OFF</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Trust strip ===== -->
+    <section class="container features" aria-label="Why shop with Grockers">
+      <ul>
+        <li><span class="feature-icon" aria-hidden="true">🍃</span><div><strong>Fresh Products</strong><span>Always Fresh</span></div></li>
+        <li><span class="feature-icon" aria-hidden="true">🚚</span><div><strong>Fast Delivery</strong><span>At Your Doorstep</span></div></li>
+        <li><span class="feature-icon" aria-hidden="true">🛡️</span><div><strong>Secure Shopping</strong><span>Your Data is Safe</span></div></li>
+        <li><span class="feature-icon" aria-hidden="true">🎧</span><div><strong>24/7 Support</strong><span>We're Here to Help</span></div></li>
+      </ul>
+    </section>
+
+    <!-- ===== Shop by category (FR2) ===== -->
+    <section class="container section" aria-labelledby="cat-title">
+      <h2 class="section-title" id="cat-title">Shop by Category</h2>
+      <ul class="category-grid">
+        <li><a class="category-card" href="products.html#fruits-vegetables"><span class="cat-img" aria-hidden="true">🥦🍅🍎</span><span class="cat-label">Fruits &amp; Vegetables<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#groceries"><span class="cat-img" aria-hidden="true">🥚🥛🌾</span><span class="cat-label">Groceries<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#beverages"><span class="cat-img" aria-hidden="true">🥤🧃🥫</span><span class="cat-label">Beverages<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#snacks"><span class="cat-img" aria-hidden="true">🍿🍪🥨</span><span class="cat-label">Snacks<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#household"><span class="cat-img" aria-hidden="true">🧴🧽🧼</span><span class="cat-label">Household<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#bakery"><span class="cat-img" aria-hidden="true">🥐🍞🥖</span><span class="cat-label">Bakery<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+        <li><a class="category-card" href="products.html#personal-care"><span class="cat-img" aria-hidden="true">🧴🪥🧼</span><span class="cat-label">Personal Care<i class="go" aria-hidden="true">&rarr;</i></span></a></li>
+      </ul>
+    </section>
+
+    <!-- ===== Popular products (sample data) ===== -->
+    <section class="container section" aria-labelledby="pop-title">
+      <div class="section-head">
+        <h2 class="pill-title" id="pop-title"><span class="star" aria-hidden="true">★</span>Popular Products</h2>
+        <a class="btn btn-outline" href="products.html">View All &rarr;</a>
+      </div>
+
+      <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-20%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Red Apples to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-red-apples.jpg" alt="Fresh Red Apples" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Red Apples</h3>
+          <p class="weight">1 kg</p>
+          <p class="price">Rs. 190 <s>Rs. 240</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Bananas to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/bananas.jpg" alt="Bananas" width="240" height="240" loading="lazy"></div>
+          <h3>Bananas</h3>
+          <p class="weight">1 dozen</p>
+          <p class="price">Rs. 128 <s>Rs. 150</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Milk 1L to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/milk-1l.jpg" alt="Milk 1L" width="240" height="240" loading="lazy"></div>
+          <h3>Milk 1L</h3>
+          <p class="weight">1 litre</p>
+          <p class="price">Rs. 198 <s>Rs. 220</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Bread to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-bread.jpg" alt="Fresh Bread" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Bread</h3>
+          <p class="weight">1 loaf</p>
+          <p class="price">Rs. 102 <s>Rs. 120</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-20%</span>
+          <button type="button" class="wish" aria-label="Save Tomatoes to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/tomatoes.jpg" alt="Tomatoes" width="240" height="240" loading="lazy"></div>
+          <h3>Tomatoes</h3>
+          <p class="weight">1 kg</p>
+          <p class="price">Rs. 144 <s>Rs. 180</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Lettuce to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-lettuce.jpg" alt="Fresh Lettuce" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Lettuce</h3>
+          <p class="weight">1 head</p>
+          <p class="price">Rs. 90 <s>Rs. 100</s></p>
+          <button type="button" class="btn btn-primary btn-small">Add to Cart</button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Grockers. All rights reserved. Built by Code Miners.</p>
+      <ul class="footer-links" aria-label="Quick links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signup.html">Register</a></li>
+      </ul>
+      <ul class="footer-links" aria-label="Social media">
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/page-scroll.js"></script>
+</body>
+</html>

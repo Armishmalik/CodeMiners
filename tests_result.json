@@ -1,0 +1,356 @@
+{
+ "results": [
+  {
+   "id": "T01",
+   "cat": "Normal",
+   "page": "Contact",
+   "desc": "Valid name, e-mail and 34-character message",
+   "expected": "Success message shown, form cleared",
+   "actual": "Thank you, Ali Khan! Your message was received (demo: it is not sent anywhere).",
+   "ok": true
+  },
+  {
+   "id": "T02",
+   "cat": "Error",
+   "page": "Contact",
+   "desc": "Submit with all fields empty",
+   "expected": "Three error messages, focus on first field",
+   "actual": "Please enter your full name. | Please enter your e-mail address. | Please write your message.",
+   "ok": true
+  },
+  {
+   "id": "T03",
+   "cat": "Error",
+   "page": "Contact",
+   "desc": "E-mail \"ali@\" (no domain)",
+   "expected": "E-mail error message",
+   "actual": "Enter a valid e-mail address, for example name@example.com.",
+   "ok": true
+  },
+  {
+   "id": "T04",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Message of 9 characters (allowed 10-500)",
+   "expected": "Rejected with message",
+   "actual": "Rejected: Your message is too short. Please write at least 10 characters.",
+   "ok": true
+  },
+  {
+   "id": "T05",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Message of 10 characters (allowed 10-500)",
+   "expected": "Accepted",
+   "actual": "Accepted",
+   "ok": true
+  },
+  {
+   "id": "T06",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Message of 500 characters (allowed 10-500)",
+   "expected": "Accepted",
+   "actual": "Accepted",
+   "ok": true
+  },
+  {
+   "id": "T07",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Type 501 characters in the message and 51 in the name",
+   "expected": "Input stops at the limit: 500 and 50 characters",
+   "actual": "message 500, name 50; counter \"500 / 500 characters\"",
+   "ok": true
+  },
+  {
+   "id": "T08",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Name of 1 character(s) (allowed 2-50)",
+   "expected": "Rejected with message",
+   "actual": "Rejected: Your name must have at least 2 characters.",
+   "ok": true
+  },
+  {
+   "id": "T09",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Name of 2 character(s) (allowed 2-50)",
+   "expected": "Accepted",
+   "actual": "Accepted",
+   "ok": true
+  },
+  {
+   "id": "T10",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Name of 50 character(s) (allowed 2-50)",
+   "expected": "Accepted",
+   "actual": "Accepted",
+   "ok": true
+  },
+  {
+   "id": "T11",
+   "cat": "Boundary",
+   "page": "Contact",
+   "desc": "Force 501-character message and 51-character name through DevTools (maxlength bypassed)",
+   "expected": "JavaScript rejects both with messages",
+   "actual": "Your message is too long. The limit is 500 characters. | Your name must have at most 50 characters.",
+   "ok": true
+  },
+  {
+   "id": "T12",
+   "cat": "Error",
+   "page": "Contact",
+   "desc": "Name containing digits \"Ali123\"",
+   "expected": "Name error message",
+   "actual": "Use letters only in your name (spaces, dots and hyphens are fine).",
+   "ok": true
+  },
+  {
+   "id": "T13",
+   "cat": "Normal",
+   "page": "Sign-Up",
+   "desc": "Valid registration",
+   "expected": "Account saved, password stored as hash (not plain text)",
+   "actual": "Account created! You can now log in. Go to Login; stored: sha256:d0ae6c5...",
+   "ok": true
+  },
+  {
+   "id": "T14",
+   "cat": "Normal",
+   "page": "Login",
+   "desc": "Log in with the registered account",
+   "expected": "Redirect to Home; nav link changes to Logout",
+   "actual": "index.html; nav: Logout",
+   "ok": true
+  },
+  {
+   "id": "T15",
+   "cat": "Normal",
+   "page": "Login",
+   "desc": "Click Logout",
+   "expected": "Nav link returns to Login",
+   "actual": "Login",
+   "ok": true
+  },
+  {
+   "id": "T16",
+   "cat": "Error",
+   "page": "Login",
+   "desc": "Correct e-mail, wrong password",
+   "expected": "\"Wrong email or password\" message, stay on login page",
+   "actual": "Wrong email or password. New user? Please register first.",
+   "ok": true
+  },
+  {
+   "id": "T17",
+   "cat": "Error",
+   "page": "Login",
+   "desc": "Submit empty login form",
+   "expected": "Messages for e-mail and password",
+   "actual": "Please enter your e-mail address. | Please enter your password.",
+   "ok": true
+  },
+  {
+   "id": "T18",
+   "cat": "Error",
+   "page": "Sign-Up",
+   "desc": "Register the same e-mail twice",
+   "expected": "\"already registered\" message",
+   "actual": "This e-mail is already registered. Please log in instead.",
+   "ok": true
+  },
+  {
+   "id": "T19",
+   "cat": "Boundary",
+   "page": "Sign-Up",
+   "desc": "Password of 7 characters (minimum 8)",
+   "expected": "Error: at least 8",
+   "actual": "Your password must have at least 8 characters.",
+   "ok": true
+  },
+  {
+   "id": "T20",
+   "cat": "Error",
+   "page": "Sign-Up",
+   "desc": "Password with letters only",
+   "expected": "Error: one letter and one number",
+   "actual": "Your password needs at least one letter and one number.",
+   "ok": true
+  },
+  {
+   "id": "T21",
+   "cat": "Error",
+   "page": "Sign-Up",
+   "desc": "Confirmation differs from password",
+   "expected": "Error: do not match",
+   "actual": "The two passwords do not match.",
+   "ok": true
+  },
+  {
+   "id": "T22",
+   "cat": "Error",
+   "page": "Sign-Up",
+   "desc": "Phone number \"12345\"",
+   "expected": "Error: Pakistani mobile message",
+   "actual": "Enter a Pakistani mobile number such as 0300-1234567.",
+   "ok": true
+  },
+  {
+   "id": "T23",
+   "cat": "Boundary",
+   "page": "Sign-Up",
+   "desc": "Password of exactly 8 characters with letter and number",
+   "expected": "Accepted",
+   "actual": "Accepted",
+   "ok": true
+  },
+  {
+   "id": "T24",
+   "cat": "Normal",
+   "page": "Home",
+   "desc": "Add \"Fresh Red Apples\" (sale Rs. 190, old Rs. 240) to cart",
+   "expected": "Badge 1; saved price is the sale price 190",
+   "actual": "badge 1; price 190",
+   "ok": true
+  },
+  {
+   "id": "T25",
+   "cat": "Normal",
+   "page": "Products",
+   "desc": "Add the same product again",
+   "expected": "Quantity becomes 2 (one cart line), badge 2",
+   "actual": "badge 2",
+   "ok": true
+  },
+  {
+   "id": "T26",
+   "cat": "Normal",
+   "page": "Cart",
+   "desc": "Open cart with 2 apples (Rs. 190 each) and standard delivery",
+   "expected": "1 row; total Rs. 530 (380 + 150 delivery)",
+   "actual": "1 row; Rs. 530",
+   "ok": true
+  },
+  {
+   "id": "T27",
+   "cat": "Boundary",
+   "page": "Cart",
+   "desc": "Increase to 3, then press decrease twice (minimum is 1)",
+   "expected": "Total Rs. 720 at qty 3; quantity stops at 1",
+   "actual": "total Rs. 720; final qty 1",
+   "ok": true
+  },
+  {
+   "id": "T28",
+   "cat": "Normal",
+   "page": "Cart",
+   "desc": "Change delivery to Express, then Store pickup",
+   "expected": "Total 190+300=490, then 190+0=190",
+   "actual": "Rs. 490, then Rs. 190",
+   "ok": true
+  },
+  {
+   "id": "T29",
+   "cat": "Error",
+   "page": "Cart",
+   "desc": "Confirm order while logged out",
+   "expected": "Asks the user to log in; cart is kept",
+   "actual": "Please log in before confirming your order. New here? Register first. Go to Login",
+   "ok": true
+  },
+  {
+   "id": "T30",
+   "cat": "Normal",
+   "page": "Cart",
+   "desc": "Confirm order while logged in",
+   "expected": "Order number shown, cart emptied, badge 0",
+   "actual": "Thank you! Order GK-689626 for Rs. 190 is confirmed (demo only - no real order is sent).; badge 0",
+   "ok": true
+  },
+  {
+   "id": "T31",
+   "cat": "Normal",
+   "page": "Cart",
+   "desc": "Remove the only item",
+   "expected": "\"Your cart is empty\" message",
+   "actual": "Your cart is empty.",
+   "ok": true
+  },
+  {
+   "id": "T32",
+   "cat": "Error",
+   "page": "Cart",
+   "desc": "Corrupted cart data in localStorage",
+   "expected": "Page still works and shows an empty cart",
+   "actual": "Empty cart shown",
+   "ok": true
+  },
+  {
+   "id": "T33",
+   "cat": "Normal",
+   "page": "Products",
+   "desc": "Open products.html?q=milk (search from the nav bar)",
+   "expected": "Only products with \"milk\" in the name",
+   "actual": "Showing 2 of 50 products (2 cards)",
+   "ok": true
+  },
+  {
+   "id": "T34",
+   "cat": "Error",
+   "page": "Products",
+   "desc": "Search for \"zzzz\" (no match)",
+   "expected": "\"No products match\" message",
+   "actual": "shown",
+   "ok": true
+  },
+  {
+   "id": "T35",
+   "cat": "Boundary",
+   "page": "Products",
+   "desc": "Price filter \"Under Rs. 100\"",
+   "expected": "Every visible product is below Rs. 100",
+   "actual": "8 products, max Rs. 99",
+   "ok": true
+  },
+  {
+   "id": "T36",
+   "cat": "Normal",
+   "page": "Gallery",
+   "desc": "Open lightbox, press right arrow, press Escape",
+   "expected": "Opens, next image (count changes), closes",
+   "actual": "1 / 6 -> 2 / 6; closed=True",
+   "ok": true
+  },
+  {
+   "id": "T37",
+   "cat": "Normal",
+   "page": "Home (phone 360 px)",
+   "desc": "Open Home on a 360 px phone screen; tap the menu button",
+   "expected": "No sideways scrolling; menu hidden at first, shown after the tap",
+   "actual": "overflow 0px; menu visible before=False, after=True",
+   "ok": true
+  },
+  {
+   "id": "T38",
+   "cat": "Boundary",
+   "page": "All pages (phone 360 px)",
+   "desc": "Check horizontal overflow on all 9 pages at 360 px width",
+   "expected": "0 px overflow on every page",
+   "actual": "pages with overflow: none",
+   "ok": true
+  },
+  {
+   "id": "T39",
+   "cat": "Normal",
+   "page": "Contact (phone 360 px)",
+   "desc": "Submit valid form with touch on a phone-size screen",
+   "expected": "Success message",
+   "actual": "Success message shown",
+   "ok": true
+  }
+ ],
+ "console": []
+}

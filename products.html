@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse fresh groceries and household essentials at Grockers, with prices and categories.">
+  <title>Products | Grockers</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Grockers home">
+        <span class="brand-icon" aria-hidden="true">🛒</span>Grockers<span class="brand-dot">.</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+      <label for="nav-toggle" class="nav-toggle-btn" >☰</label>
+
+      <form class="search" role="search" action="products.html" method="get">
+        <label for="search-input" class="visually-hidden">Search for products</label>
+        <input type="search" id="search-input" name="q" placeholder="Search for products...">
+        <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html" class="active" aria-current="page">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a></li>
+          <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Page banner ===== -->
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="container banner-inner">
+        <div class="banner-text">
+          <h1 id="page-title">Our Products</h1>
+          <p class="banner-sub">Fresh • Healthy • Affordable</p>
+          <p class="banner-script">Good Food, Good Mood!</p>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <span class="banner-emoji">🧺</span>
+          <span class="banner-tag">Eat Healthy<br>Live Better</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Catalogue: sidebar, product grid, promo (FR4) ===== -->
+    <div class="container catalog">
+
+      <aside class="sidebar" aria-label="Categories and filters">
+        <nav class="side-card" aria-labelledby="side-cats">
+          <h2 class="side-title" id="side-cats"><span aria-hidden="true">🌿</span> Categories</h2>
+          <ul class="cat-list">
+          <li><a href="products.html#fruits-vegetables"><span class="cat-icon" aria-hidden="true">🍎</span>Fruits &amp; Vegetables<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#groceries"><span class="cat-icon" aria-hidden="true">🧺</span>Groceries<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#beverages"><span class="cat-icon" aria-hidden="true">🥤</span>Beverages<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#snacks"><span class="cat-icon" aria-hidden="true">🍟</span>Snacks<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#household"><span class="cat-icon" aria-hidden="true">🏠</span>Household<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#bakery"><span class="cat-icon" aria-hidden="true">🥐</span>Bakery<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          <li><a href="products.html#personal-care"><span class="cat-icon" aria-hidden="true">🧴</span>Personal Care<span class="chev" aria-hidden="true">&rsaquo;</span></a></li>
+          </ul>
+        </nav>
+
+        <form class="side-card" aria-labelledby="side-price">
+          <fieldset class="filter">
+            <legend class="side-plain" id="side-price">Filter By Price</legend>
+            <label><input type="radio" name="price" value="all" checked> All prices</label>
+            <label><input type="radio" name="price" value="under-100"> Under Rs. 100</label>
+            <label><input type="radio" name="price" value="100-500"> Rs. 100 &ndash; Rs. 500</label>
+            <label><input type="radio" name="price" value="500-1000"> Rs. 500 &ndash; Rs. 1000</label>
+            <label><input type="radio" name="price" value="above-1000"> Above Rs. 1000</label>
+          </fieldset>
+          <p class="filter-reset"><button type="button" class="btn btn-outline btn-small" id="clear-filter">Clear filters</button></p>
+        </form>
+      </aside>
+
+      <section class="catalog-main" aria-label="Product list">
+        <div class="toolbar">
+          <p class="showing">Showing all 50 products</p>
+          <div class="toolbar-tools">
+            <label for="sort" class="visually-hidden">Sort products</label>
+            <select id="sort" name="sort">
+              <option>Sort by: Popularity</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Name: A to Z</option>
+            </select>
+            <button type="button" class="view-btn is-on" aria-label="Grid view" aria-pressed="true">▦</button>
+            <button type="button" class="view-btn" aria-label="List view" aria-pressed="false">☰</button>
+          </div>
+        </div>
+
+        <p class="no-results" id="no-results" hidden>No products match your filter. Try another price range or <strong>clear filters</strong>.</p>
+
+        <section class="category-block" id="fruits-vegetables" aria-labelledby="fruits-vegetables-title">
+          <h2 class="cat-heading" id="fruits-vegetables-title"><span aria-hidden="true">🍎</span> Fruits &amp; Vegetables</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-20%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Red Apples to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-red-apples.jpg" alt="Fresh Red Apples" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Red Apples</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</span> <span class="rating-num">(4.8)</span></p>
+          <p class="price"><s>Rs. 240</s> Rs. 190</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Bananas to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/bananas.jpg" alt="Bananas" width="240" height="240" loading="lazy"></div>
+          <h3>Bananas</h3>
+          <p class="weight">1 dozen</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 150</s> Rs. 128</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-20%</span>
+          <button type="button" class="wish" aria-label="Save Tomatoes to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/tomatoes.jpg" alt="Tomatoes" width="240" height="240" loading="lazy"></div>
+          <h3>Tomatoes</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</span> <span class="rating-num">(4.8)</span></p>
+          <p class="price"><s>Rs. 180</s> Rs. 144</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Lettuce to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-lettuce.jpg" alt="Fresh Lettuce" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Lettuce</h3>
+          <p class="weight">1 head</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 100</s> Rs. 90</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-25%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Oranges to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-oranges.jpg" alt="Fresh Oranges" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Oranges</h3>
+          <p class="weight">1 dozen</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 200</s> Rs. 150</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Potatoes to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/potatoes.jpg" alt="Potatoes" width="240" height="240" loading="lazy"></div>
+          <h3>Potatoes</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 140</s> Rs. 119</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-20%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Carrots to wishlist">♡</button>
+          <div class="product-img" aria-hidden="true">🥕</div>
+          <h3>Fresh Carrots</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 100</s> Rs. 80</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Onions to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/onions.jpg" alt="Onions" width="240" height="240" loading="lazy"></div>
+          <h3>Onions</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 130</s> Rs. 117</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Cucumbers to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/cucumbers.jpg" alt="Cucumbers" width="240" height="240" loading="lazy"></div>
+          <h3>Cucumbers</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 80</s> Rs. 68</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Spinach to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-spinach.jpg" alt="Fresh Spinach" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Spinach</h3>
+          <p class="weight">1 bunch</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 50</s> Rs. 45</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Grapes to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/grapes.jpg" alt="Grapes" width="240" height="240" loading="lazy"></div>
+          <h3>Grapes</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 320</s> Rs. 272</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Broccoli to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/broccoli.jpg" alt="Broccoli" width="240" height="240" loading="lazy"></div>
+          <h3>Broccoli</h3>
+          <p class="weight">1 head</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 120</s> Rs. 108</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="groceries" aria-labelledby="groceries-title">
+          <h2 class="cat-heading" id="groceries-title"><span aria-hidden="true">🧺</span> Groceries</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Milk 1L to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/milk-1l.jpg" alt="Milk 1L" width="240" height="240" loading="lazy"></div>
+          <h3>Milk 1L</h3>
+          <p class="weight">1 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 220</s> Rs. 198</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Farm Eggs to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/farm-eggs.jpg" alt="Farm Eggs" width="240" height="240" loading="lazy"></div>
+          <h3>Farm Eggs</h3>
+          <p class="weight">1 dozen</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</span> <span class="rating-num">(4.8)</span></p>
+          <p class="price"><s>Rs. 360</s> Rs. 306</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Basmati Rice to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/basmati-rice.jpg" alt="Basmati Rice" width="240" height="240" loading="lazy"></div>
+          <h3>Basmati Rice</h3>
+          <p class="weight">5 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 2,200</s> Rs. 1,980</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-5%</span>
+          <button type="button" class="wish" aria-label="Save Wheat Flour (Atta) to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/wheat-flour-atta.jpg" alt="Wheat Flour (Atta)" width="240" height="240" loading="lazy"></div>
+          <h3>Wheat Flour (Atta)</h3>
+          <p class="weight">10 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 1,500</s> Rs. 1,425</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Cooking Oil to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/cooking-oil.jpg" alt="Cooking Oil" width="240" height="240" loading="lazy"></div>
+          <h3>Cooking Oil</h3>
+          <p class="weight">1 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 620</s> Rs. 558</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-5%</span>
+          <button type="button" class="wish" aria-label="Save White Sugar to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/white-sugar.jpg" alt="White Sugar" width="240" height="240" loading="lazy"></div>
+          <h3>White Sugar</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 190</s> Rs. 180</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Masoor Lentils to wishlist">♡</button>
+          <div class="product-img" aria-hidden="true">🥣</div>
+          <h3>Masoor Lentils</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 320</s> Rs. 288</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Black Tea to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/black-tea.jpg" alt="Black Tea" width="240" height="240" loading="lazy"></div>
+          <h3>Black Tea</h3>
+          <p class="weight">450 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 780</s> Rs. 663</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="beverages" aria-labelledby="beverages-title">
+          <h2 class="cat-heading" id="beverages-title"><span aria-hidden="true">🥤</span> Beverages</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <button type="button" class="wish" aria-label="Save Mineral Water to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/mineral-water.jpg" alt="Mineral Water" width="240" height="240" loading="lazy"></div>
+          <h3>Mineral Water</h3>
+          <p class="weight">1.5 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price">Rs. 90</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Orange Juice to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/orange-juice.jpg" alt="Orange Juice" width="240" height="240" loading="lazy"></div>
+          <h3>Orange Juice</h3>
+          <p class="weight">1 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 350</s> Rs. 298</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Mango Juice to wishlist">♡</button>
+          <div class="product-img" aria-hidden="true">🥭</div>
+          <h3>Mango Juice</h3>
+          <p class="weight">1 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 330</s> Rs. 297</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Cola Drink to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/cola-drink.jpg" alt="Cola Drink" width="240" height="240" loading="lazy"></div>
+          <h3>Cola Drink</h3>
+          <p class="weight">1.5 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 190</s> Rs. 171</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Green Tea to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/green-tea.jpg" alt="Green Tea" width="240" height="240" loading="lazy"></div>
+          <h3>Green Tea</h3>
+          <p class="weight">25 tea bags</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 420</s> Rs. 357</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Energy Drink to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/energy-drink.jpg" alt="Energy Drink" width="240" height="240" loading="lazy"></div>
+          <h3>Energy Drink</h3>
+          <p class="weight">250 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.3 out of 5">★★★★★</span> <span class="rating-num">(4.3)</span></p>
+          <p class="price"><s>Rs. 250</s> Rs. 225</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="snacks" aria-labelledby="snacks-title">
+          <h2 class="cat-heading" id="snacks-title"><span aria-hidden="true">🍟</span> Snacks</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Potato Chips to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/potato-chips.jpg" alt="Potato Chips" width="240" height="240" loading="lazy"></div>
+          <h3>Potato Chips</h3>
+          <p class="weight">90 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 100</s> Rs. 90</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Salted Peanuts to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/salted-peanuts.jpg" alt="Salted Peanuts" width="240" height="240" loading="lazy"></div>
+          <h3>Salted Peanuts</h3>
+          <p class="weight">200 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 180</s> Rs. 162</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Chocolate Biscuits to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/chocolate-biscuits.jpg" alt="Chocolate Biscuits" width="240" height="240" loading="lazy"></div>
+          <h3>Chocolate Biscuits</h3>
+          <p class="weight">6 pack</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 120</s> Rs. 102</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <button type="button" class="wish" aria-label="Save Popcorn to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/popcorn.jpg" alt="Popcorn" width="240" height="240" loading="lazy"></div>
+          <h3>Popcorn</h3>
+          <p class="weight">100 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.3 out of 5">★★★★★</span> <span class="rating-num">(4.3)</span></p>
+          <p class="price">Rs. 90</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Pretzel Sticks to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/pretzel-sticks.jpg" alt="Pretzel Sticks" width="240" height="240" loading="lazy"></div>
+          <h3>Pretzel Sticks</h3>
+          <p class="weight">150 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 160</s> Rs. 144</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Milk Chocolate Bar to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/milk-chocolate-bar.jpg" alt="Milk Chocolate Bar" width="240" height="240" loading="lazy"></div>
+          <h3>Milk Chocolate Bar</h3>
+          <p class="weight">50 g</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 110</s> Rs. 99</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="household" aria-labelledby="household-title">
+          <h2 class="cat-heading" id="household-title"><span aria-hidden="true">🏠</span> Household</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Dishwashing Liquid to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/dishwashing-liquid.jpg" alt="Dishwashing Liquid" width="240" height="240" loading="lazy"></div>
+          <h3>Dishwashing Liquid</h3>
+          <p class="weight">750 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 320</s> Rs. 288</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Laundry Detergent to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/laundry-detergent.jpg" alt="Laundry Detergent" width="240" height="240" loading="lazy"></div>
+          <h3>Laundry Detergent</h3>
+          <p class="weight">1 kg</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 480</s> Rs. 408</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Toilet Tissue to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/toilet-tissue.jpg" alt="Toilet Tissue" width="240" height="240" loading="lazy"></div>
+          <h3>Toilet Tissue</h3>
+          <p class="weight">4 rolls</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 300</s> Rs. 270</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Floor Cleaner to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/floor-cleaner.jpg" alt="Floor Cleaner" width="240" height="240" loading="lazy"></div>
+          <h3>Floor Cleaner</h3>
+          <p class="weight">1 litre</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 380</s> Rs. 342</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-5%</span>
+          <button type="button" class="wish" aria-label="Save Garbage Bags to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/garbage-bags.jpg" alt="Garbage Bags" width="240" height="240" loading="lazy"></div>
+          <h3>Garbage Bags</h3>
+          <p class="weight">30 bags</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.3 out of 5">★★★★★</span> <span class="rating-num">(4.3)</span></p>
+          <p class="price"><s>Rs. 220</s> Rs. 209</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <button type="button" class="wish" aria-label="Save Scrub Sponges to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/scrub-sponges.jpg" alt="Scrub Sponges" width="240" height="240" loading="lazy"></div>
+          <h3>Scrub Sponges</h3>
+          <p class="weight">3 pack</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price">Rs. 150</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="bakery" aria-labelledby="bakery-title">
+          <h2 class="cat-heading" id="bakery-title"><span aria-hidden="true">🥐</span> Bakery</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Fresh Bread to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/fresh-bread.jpg" alt="Fresh Bread" width="240" height="240" loading="lazy"></div>
+          <h3>Fresh Bread</h3>
+          <p class="weight">1 loaf</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 120</s> Rs. 102</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Brown Bread to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/brown-bread.jpg" alt="Brown Bread" width="240" height="240" loading="lazy"></div>
+          <h3>Brown Bread</h3>
+          <p class="weight">1 loaf</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 150</s> Rs. 128</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Butter Croissants to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/butter-croissants.jpg" alt="Butter Croissants" width="240" height="240" loading="lazy"></div>
+          <h3>Butter Croissants</h3>
+          <p class="weight">4 pieces</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★</span> <span class="rating-num">(4.7)</span></p>
+          <p class="price"><s>Rs. 300</s> Rs. 270</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Dinner Rolls to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/dinner-rolls.jpg" alt="Dinner Rolls" width="240" height="240" loading="lazy"></div>
+          <h3>Dinner Rolls</h3>
+          <p class="weight">6 pieces</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 180</s> Rs. 162</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Vanilla Cupcakes to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/vanilla-cupcakes.jpg" alt="Vanilla Cupcakes" width="240" height="240" loading="lazy"></div>
+          <h3>Vanilla Cupcakes</h3>
+          <p class="weight">4 pieces</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 400</s> Rs. 360</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Plain Bagels to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/plain-bagels.jpg" alt="Plain Bagels" width="240" height="240" loading="lazy"></div>
+          <h3>Plain Bagels</h3>
+          <p class="weight">4 pieces</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 280</s> Rs. 252</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+
+        <section class="category-block" id="personal-care" aria-labelledby="personal-care-title">
+          <h2 class="cat-heading" id="personal-care-title"><span aria-hidden="true">🧴</span> Personal Care</h2>
+          <ul class="product-grid">
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Shampoo to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/shampoo.jpg" alt="Shampoo" width="240" height="240" loading="lazy"></div>
+          <h3>Shampoo</h3>
+          <p class="weight">400 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">★★★★★</span> <span class="rating-num">(4.6)</span></p>
+          <p class="price"><s>Rs. 650</s> Rs. 552</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Bath Soap to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/bath-soap.jpg" alt="Bath Soap" width="240" height="240" loading="lazy"></div>
+          <h3>Bath Soap</h3>
+          <p class="weight">3 pack</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 330</s> Rs. 297</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Toothbrush to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/toothbrush.jpg" alt="Toothbrush" width="240" height="240" loading="lazy"></div>
+          <h3>Toothbrush</h3>
+          <p class="weight">2 pack</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 240</s> Rs. 216</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Hand Wash to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/hand-wash.jpg" alt="Hand Wash" width="240" height="240" loading="lazy"></div>
+          <h3>Hand Wash</h3>
+          <p class="weight">250 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 260</s> Rs. 234</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-15%</span>
+          <button type="button" class="wish" aria-label="Save Face Wash to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/face-wash.jpg" alt="Face Wash" width="240" height="240" loading="lazy"></div>
+          <h3>Face Wash</h3>
+          <p class="weight">100 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">★★★★★</span> <span class="rating-num">(4.4)</span></p>
+          <p class="price"><s>Rs. 520</s> Rs. 442</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+        <li class="product-card">
+          <span class="discount">-10%</span>
+          <button type="button" class="wish" aria-label="Save Body Lotion to wishlist">♡</button>
+          <div class="product-img has-photo"><img src="images/products/body-lotion.jpg" alt="Body Lotion" width="240" height="240" loading="lazy"></div>
+          <h3>Body Lotion</h3>
+          <p class="weight">250 ml</p>
+          <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">★★★★★</span> <span class="rating-num">(4.5)</span></p>
+          <p class="price"><s>Rs. 580</s> Rs. 522</p>
+          <button type="button" class="btn btn-primary btn-small">🛒 Add to Cart</button>
+        </li>
+          </ul>
+        </section>
+      </section>
+
+      <aside class="promo" aria-label="Offer">
+        <p class="promo-top">Get Up to</p>
+        <p class="promo-big">50% OFF</p>
+        <p class="promo-ribbon">On Fresh Groceries</p>
+        <a class="btn btn-primary btn-small" href="products.html">Shop Now &rarr;</a>
+        <p class="promo-art" aria-hidden="true">🧺🥦🍅</p>
+      </aside>
+
+    </div>
+
+    <!-- ===== Price list table (wireframe: Item, Weight, Unit Price, Action) ===== -->
+    <section class="container section" aria-labelledby="price-list">
+      <h2 class="section-title" id="price-list">Price List</h2>
+      <div class="table-wrap">
+        <table class="price-table">
+          <caption class="visually-hidden">Price list of products in Pakistani rupees</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Category</th><th scope="col">Weight</th><th scope="col">Unit Price</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Fresh Red Apples</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 190</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Bananas</td><td>Fruits &amp; Vegetables</td><td>1 dozen</td><td>Rs. 128</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Tomatoes</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 144</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Fresh Lettuce</td><td>Fruits &amp; Vegetables</td><td>1 head</td><td>Rs. 90</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Fresh Oranges</td><td>Fruits &amp; Vegetables</td><td>1 dozen</td><td>Rs. 150</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Potatoes</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 119</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Fresh Carrots</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 80</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Onions</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 117</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Cucumbers</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 68</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Fresh Spinach</td><td>Fruits &amp; Vegetables</td><td>1 bunch</td><td>Rs. 45</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Grapes</td><td>Fruits &amp; Vegetables</td><td>1 kg</td><td>Rs. 272</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Broccoli</td><td>Fruits &amp; Vegetables</td><td>1 head</td><td>Rs. 108</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Milk 1L</td><td>Groceries</td><td>1 litre</td><td>Rs. 198</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Farm Eggs</td><td>Groceries</td><td>1 dozen</td><td>Rs. 306</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Basmati Rice</td><td>Groceries</td><td>5 kg</td><td>Rs. 1,980</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Wheat Flour (Atta)</td><td>Groceries</td><td>10 kg</td><td>Rs. 1,425</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Cooking Oil</td><td>Groceries</td><td>1 litre</td><td>Rs. 558</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>White Sugar</td><td>Groceries</td><td>1 kg</td><td>Rs. 180</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Masoor Lentils</td><td>Groceries</td><td>1 kg</td><td>Rs. 288</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Black Tea</td><td>Groceries</td><td>450 g</td><td>Rs. 663</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Mineral Water</td><td>Beverages</td><td>1.5 litre</td><td>Rs. 90</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Orange Juice</td><td>Beverages</td><td>1 litre</td><td>Rs. 298</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Mango Juice</td><td>Beverages</td><td>1 litre</td><td>Rs. 297</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Cola Drink</td><td>Beverages</td><td>1.5 litre</td><td>Rs. 171</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Green Tea</td><td>Beverages</td><td>25 tea bags</td><td>Rs. 357</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Energy Drink</td><td>Beverages</td><td>250 ml</td><td>Rs. 225</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Potato Chips</td><td>Snacks</td><td>90 g</td><td>Rs. 90</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Salted Peanuts</td><td>Snacks</td><td>200 g</td><td>Rs. 162</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Chocolate Biscuits</td><td>Snacks</td><td>6 pack</td><td>Rs. 102</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Popcorn</td><td>Snacks</td><td>100 g</td><td>Rs. 90</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Pretzel Sticks</td><td>Snacks</td><td>150 g</td><td>Rs. 144</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Milk Chocolate Bar</td><td>Snacks</td><td>50 g</td><td>Rs. 99</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Dishwashing Liquid</td><td>Household</td><td>750 ml</td><td>Rs. 288</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Laundry Detergent</td><td>Household</td><td>1 kg</td><td>Rs. 408</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Toilet Tissue</td><td>Household</td><td>4 rolls</td><td>Rs. 270</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Floor Cleaner</td><td>Household</td><td>1 litre</td><td>Rs. 342</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Garbage Bags</td><td>Household</td><td>30 bags</td><td>Rs. 209</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Scrub Sponges</td><td>Household</td><td>3 pack</td><td>Rs. 150</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Fresh Bread</td><td>Bakery</td><td>1 loaf</td><td>Rs. 102</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Brown Bread</td><td>Bakery</td><td>1 loaf</td><td>Rs. 128</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Butter Croissants</td><td>Bakery</td><td>4 pieces</td><td>Rs. 270</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Dinner Rolls</td><td>Bakery</td><td>6 pieces</td><td>Rs. 162</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Vanilla Cupcakes</td><td>Bakery</td><td>4 pieces</td><td>Rs. 360</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Plain Bagels</td><td>Bakery</td><td>4 pieces</td><td>Rs. 252</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Shampoo</td><td>Personal Care</td><td>400 ml</td><td>Rs. 552</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Bath Soap</td><td>Personal Care</td><td>3 pack</td><td>Rs. 297</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Toothbrush</td><td>Personal Care</td><td>2 pack</td><td>Rs. 216</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Hand Wash</td><td>Personal Care</td><td>250 ml</td><td>Rs. 234</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Face Wash</td><td>Personal Care</td><td>100 ml</td><td>Rs. 442</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          <tr><td>Body Lotion</td><td>Personal Care</td><td>250 ml</td><td>Rs. 522</td><td><button type="button" class="btn btn-primary btn-small">Add to Cart</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices are shown in Pakistani rupees (Rs.)</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Grockers. All rights reserved. Built by Code Miners.</p>
+      <ul class="footer-links" aria-label="Quick links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signup.html">Register</a></li>
+      </ul>
+      <ul class="footer-links" aria-label="Social media">
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/page-scroll.js"></script>
+</body>
+</html>
