@@ -91,11 +91,3 @@
   sortCards();
   apply();
 })();
-
-// Reviewed by team member
-
-// Code checked
-
-// Reviewed by ASAAM
-
-// Checked by ASAAM

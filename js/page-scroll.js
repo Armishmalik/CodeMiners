@@ -62,11 +62,3 @@
     window.addEventListener("load", function () { toEnd(); setTimeout(toEnd, 50); });
   }
 })();
-
-// Reviewed by team member
-
-// Code checked
-
-// Reviewed by ASAAM
-
-// Checked by ASAAM

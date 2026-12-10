@@ -16,7 +16,7 @@
       </a>
 
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
-      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">☰</label>
+      <label for="nav-toggle" class="nav-toggle-btn">☰</label>
 
       <form class="search" role="search" action="products.html" method="get">
         <label for="search-input" class="visually-hidden">Search for products</label>
@@ -53,24 +53,9 @@
     </section>
 
     <div class="container content">
-      <div class="table-wrap">
-        <table class="price-table">
-          <caption class="visually-hidden">Items currently in your cart</caption>
-          <thead>
-            <tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit Price</th><th scope="col" class="num">Subtotal</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Fresh Red Apples (1 kg)</td><td class="num">1</td><td class="num">Rs. 190</td><td class="num">Rs. 190</td></tr>
-            <tr><td>Bananas (1 dozen)</td><td class="num">2</td><td class="num">Rs. 128</td><td class="num">Rs. 256</td></tr>
-            <tr><td>Milk 1L</td><td class="num">1</td><td class="num">Rs. 198</td><td class="num">Rs. 198</td></tr>
-            <tr><td>Fresh Bread (1 loaf)</td><td class="num">1</td><td class="num">Rs. 102</td><td class="num">Rs. 102</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><th scope="row" colspan="3">Total</th><td class="num">Rs. 746</td></tr>
-          </tfoot>
-        </table>
+      <div id="cart-root" aria-live="polite">
+        <noscript><p>Please turn on JavaScript to use the cart.</p></noscript>
       </div>
-      <p class="cart-actions"><a class="btn btn-primary" href="products.html">Continue Shopping</a></p>
     </div>
   </main>
 
@@ -85,20 +70,14 @@
         <li><a href="signup.html">Register</a></li>
       </ul>
       <ul class="footer-links" aria-label="Social media">
-        <li><a href="#">Facebook</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       </ul>
     </div>
   </footer>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/page-scroll.js"></script>
 </body>
 </html>
-
-<!-- cart page: reviewed and documented -->
-
-<!-- cart page: structure checked -->
-
-<!-- cart page: updated by ASAAM -->
-
-<!-- cart page: layout checked by ASAAM -->

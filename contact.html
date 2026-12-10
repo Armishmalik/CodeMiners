@@ -53,19 +53,24 @@
     </section>
 
     <div class="container content">
-      <form class="form-card" action="#" method="post" aria-labelledby="contact-title">
+      <form class="form-card" id="contactForm" action="#" method="post" aria-labelledby="contact-title" novalidate>
         <h2 id="contact-title">Send us a message</h2>
+        <p class="form-msg" id="formMsg" role="status"></p>
         <div class="form-group">
           <label for="name">👤 Full Name</label>
-          <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required>
+          <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" maxlength="50" aria-describedby="name-error" required>
+          <p class="field-error" id="name-error"></p>
         </div>
         <div class="form-group">
           <label for="email">✉️ Email Address</label>
-          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" aria-describedby="email-error" required>
+          <p class="field-error" id="email-error"></p>
         </div>
         <div class="form-group">
           <label for="message">💬 Your Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here..." maxlength="500" aria-describedby="message-count message-error" required></textarea>
+          <p class="char-count" id="message-count">0 / 500 characters</p>
+          <p class="field-error" id="message-error"></p>
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
       </form>
@@ -83,20 +88,15 @@
         <li><a href="signup.html">Register</a></li>
       </ul>
       <ul class="footer-links" aria-label="Social media">
-        <li><a href="#">Facebook</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       </ul>
     </div>
   </footer>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/contact.js"></script>
   <script src="js/page-scroll.js"></script>
 </body>
 </html>
-
-<!-- contact page: reviewed and documented -->
-
-<!-- contact page: structure checked -->
-
-<!-- contact page: updated by ASAAM -->
-
-<!-- contact page: layout checked by ASAAM -->

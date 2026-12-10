@@ -1,6 +1,25 @@
-// Show/hide password
+/* ==========================================================
+   login.js - login form (simulated, browser only)
+   1. show/hide password button
+   2. checks the e-mail and the password hash against the users
+      saved by signup.js in localStorage
+   ========================================================== */
 var pw = document.getElementById("password");
 var showBtn = document.getElementById("togglePassword");
+var form = document.getElementById("loginForm");
+var emailIn = document.getElementById("email");
+var msg = document.getElementById("formMsg");
+
+var emailTests = [
+  [GK.rules.required, "Please enter your e-mail address."],
+  [GK.rules.email, "Enter a valid e-mail address, for example name@example.com."]
+];
+var pwTests = [[GK.rules.required, "Please enter your password."]];
+
+GK.watch(emailIn, emailTests);
+GK.watch(pw, pwTests);
+
+/* Show/hide password */
 showBtn.addEventListener("click", function () {
   var hidden = pw.type === "password";
   pw.type = hidden ? "text" : "password";
@@ -8,24 +27,21 @@ showBtn.addEventListener("click", function () {
   showBtn.setAttribute("aria-pressed", String(hidden));
 });
 
-// Login check against users saved in localStorage
-var form = document.getElementById("loginForm");
-var msg = document.getElementById("formMsg");
 form.addEventListener("submit", function (e) {
   e.preventDefault();
-  var email = document.getElementById("email").value.trim().toLowerCase();
-  var users = [];
-  try { users = JSON.parse(localStorage.getItem("grockers_users") || "[]"); } catch (err) {}
-  var user = users.find(function (u) { return u.email === email && u.password === pw.value; });
-  if (!user) { msg.textContent = "Wrong email or password. New user? Please register first."; return; }
-  localStorage.setItem("grockers_currentUser", email);
-  location.href = "index.html";
+  var okE = GK.checkField(emailIn, emailTests), okP = GK.checkField(pw, pwTests);
+  if (!(okE && okP)) { GK.formMessage(msg, "Please fix the highlighted fields and try again.", false); return; }
+
+  var email = emailIn.value.trim().toLowerCase();
+  GK.hashPassword(pw.value).then(function (hash) {
+    var user = GK.load("grockers_users", []).filter(function (u) {
+      return u.email === email && u.password === hash;
+    })[0];
+    if (!user) {
+      GK.formMessage(msg, "Wrong email or password. New user? Please register first.", false);
+      return;
+    }
+    try { localStorage.setItem("grockers_currentUser", email); } catch (err) {}
+    location.href = "index.html";
+  });
 });
-
-// Reviewed by team member
-
-// Code checked
-
-// Reviewed by ASAAM
-
-// Checked by ASAAM

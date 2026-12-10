@@ -1,5 +1,5 @@
 /* =========================================================
-   Grockers Website - shared stylesheet (css/style.css)
+   Grockers Website - shared stylesheet (style.css)
    Palette: primary #2E7D32, dark #1B5E20, accent #F9A825,
             light grey #F5F5F5, text #212121
    Breakpoints: phone 360-599 | tablet 600-991 | desktop 992+
@@ -659,26 +659,48 @@ a:focus-visible, button:focus-visible, input:focus-visible,
 .list-view .catalog .product-card .price, .list-view .product-card .price { justify-content: flex-start; margin-bottom: 0; }
 .list-view .product-card .discount { left: auto; right: 44px; }
 
-/* Style note 1 */
 
-/* Style note 2 */
+/* =========================================================
+   10. PHASE 3 ADDITIONS: form messages, cart controls, toast
+   ========================================================= */
+.field-error { color: #C62828; font-size: 0.9rem; margin-top: 4px; min-height: 1.2em; }
+.form-group input.is-invalid,
+.form-group textarea.is-invalid { border-color: #C62828; box-shadow: 0 0 0 2px #FFCDD2; }
+.form-msg.is-success { color: var(--green-dark); font-weight: bold; }
+.form-msg a { color: var(--green); text-decoration: underline; font-weight: bold; }
+.char-count { font-size: 0.85rem; color: #555; text-align: right; margin-top: 4px; }
 
-/* Style note 3 */
+.qty-box { display: inline-flex; align-items: center; gap: 8px; }
+.qty-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--green);
+  background: var(--white); color: var(--green-dark); font-size: 1.1rem; font-weight: bold; cursor: pointer;
+}
+.qty-btn:hover { background: var(--green-light); }
+.qty-num { min-width: 24px; text-align: center; font-weight: bold; }
 
-/* Style note 4 */
+.delivery-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.delivery-row select {
+  padding: 8px 12px; border: 1px solid #BDBDBD; border-radius: 10px; background: var(--white);
+  font-family: inherit; font-size: 0.95rem; color: var(--text);
+}
+.cart-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cart-actions .btn { width: auto; }
+.cart-message { background: var(--green-light); color: var(--green-dark); padding: 12px 16px; border-radius: var(--radius); margin-bottom: 16px; font-weight: bold; }
+.cart-message a { margin-left: 8px; }
+.cart-empty { text-align: center; padding: 40px 16px; display: grid; gap: 16px; justify-items: center; }
+.cart-empty .btn { width: auto; }
 
-/* Style note 5 */
+.wish.is-on { color: #C62828; }
 
-/* Style note 6 */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  background: var(--green-dark); color: var(--white); padding: 10px 18px; border-radius: 999px;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 50;
+  max-width: 92vw; text-align: center;
+}
+.toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
-/* Note 1 by ASAAM */
-
-/* Note 2 by ASAAM */
-
-/* Note 3 by ASAAM */
-
-/* Note 4 by ASAAM */
-
-/* Note 5 by ASAAM */
-
-/* Note 6 by ASAAM */
+/* Real product photos */
+.product-img.has-photo { font-size: 0; line-height: 0; }
+.product-img img { display: block; width: 100%; max-width: 170px; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; object-fit: contain; border-radius: 8px; background: #fff; }
+.list-view .product-card .product-img img { max-width: 70px; }

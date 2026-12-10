@@ -16,7 +16,7 @@
       </a>
 
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
-      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">☰</label>
+      <label for="nav-toggle" class="nav-toggle-btn" >☰</label>
 
       <form class="search" role="search" action="products.html" method="get">
         <label for="search-input" class="visually-hidden">Search for products</label>
@@ -53,27 +53,33 @@
     </section>
 
     <div class="container content">
-      <form class="form-card" action="#" method="post" aria-labelledby="reg-title">
+      <form class="form-card" id="signupForm" action="#" method="post" aria-labelledby="reg-title" novalidate>
         <h2 id="reg-title">Registration form</h2>
+        <p class="form-msg" id="formMsg" role="status"></p>
         <div class="form-group">
           <label for="fullname">Full Name</label>
-          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" autocomplete="name" required>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" autocomplete="name" maxlength="50" aria-describedby="fullname-error" required>
+          <p class="field-error" id="fullname-error"></p>
         </div>
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" aria-describedby="email-error" required>
+          <p class="field-error" id="email-error"></p>
         </div>
         <div class="form-group">
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel">
+          <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" aria-describedby="phone-error">
+          <p class="field-error" id="phone-error"></p>
         </div>
         <div class="form-group">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+          <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" minlength="8" maxlength="64" aria-describedby="password-error" required>
+          <p class="field-error" id="password-error"></p>
         </div>
         <div class="form-group">
           <label for="confirm-password">Confirm Password</label>
-          <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" autocomplete="new-password" required>
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" autocomplete="new-password" aria-describedby="confirm-password-error" required>
+          <p class="field-error" id="confirm-password-error"></p>
         </div>
         <button type="submit" class="btn btn-primary">Create Account</button>
         <p class="form-note">Already have an account? <a href="login.html">Login here</a></p>
@@ -92,20 +98,15 @@
         <li><a href="signup.html">Register</a></li>
       </ul>
       <ul class="footer-links" aria-label="Social media">
-        <li><a href="#">Facebook</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       </ul>
     </div>
   </footer>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/signup.js"></script>
   <script src="js/page-scroll.js"></script>
 </body>
 </html>
-
-<!-- signup page: reviewed and documented -->
-
-<!-- signup page: structure checked -->
-
-<!-- signup page: updated by ASAAM -->
-
-<!-- signup page: layout checked by ASAAM -->
